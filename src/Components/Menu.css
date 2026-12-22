@@ -109,3 +109,43 @@ flex-direction: column;
   max-width: 640px;
   margin: 0 auto;
 }
+
+/* tablet */
+@media (max-width: 960px) {
+  .menu {
+    padding: 96px 40px;
+  }
+
+  .menu-groups {
+    gap: 56px 48px;
+  }
+}
+
+/* celular: um grupo embaixo do outro */
+@media (max-width: 640px) {
+  .menu {
+    padding: 72px 20px 80px;
+  }
+
+  .menu-top {
+    margin-bottom: 48px;
+  }
+
+  .menu-filters {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menu-filters button {
+    padding: 12px 18px;
+  }
+
+  .menu-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .menu-price {
+    white-space: nowrap;
+  }
+}

@@ -142,3 +142,31 @@
   background: none;
   color: var(--text);
 }
+
+/* tablet e celular: texto em cima, comanda embaixo */
+@media (max-width: 960px) {
+  .usual {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    padding: 96px 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .usual {
+    gap: 40px;
+    padding: 72px 20px;
+  }
+
+  .usual-ticket {
+    padding: 28px 24px 44px;
+  }
+
+  .ticket-dish {
+    font-size: 25px;
+  }
+
+  .usual-ticket .ticket-edit {
+    padding: 16px 20px;
+  }
+}

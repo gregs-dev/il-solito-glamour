@@ -58,3 +58,26 @@
   stroke: #fae6ae;
   stroke-width: 4;
 }
+
+/* tablet: sem a massa da direita, que encostaria no texto */
+@media (max-width: 960px) {
+  .noodle:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+/* celular: a massa fica só em cima da foto */
+@media (max-width: 640px) {
+  .noodles {
+    bottom: auto;
+    height: 380px;
+  }
+
+  .noodle:nth-child(2n) {
+    display: none;
+  }
+
+  .noodle:nth-child(7) {
+    display: block;
+  }
+}

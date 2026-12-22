@@ -109,3 +109,51 @@ align-self: center;
 .about-cta:hover::after {
   transform: translate(4px, -50%);
 }
+
+/* tablet */
+@media (max-width: 960px) {
+  .about {
+    gap: 40px;
+    padding: 120px 40px;
+  }
+
+  .about-text {
+    margin-bottom: 0;
+  }
+
+  .about-text p {
+    font-size: 18px;
+  }
+}
+
+/* celular: foto em cima, texto embaixo */
+@media (max-width: 640px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 360px 20px 80px;
+    background:
+      linear-gradient(rgb(20 39 28 / 55%), transparent 120px),
+      linear-gradient(
+        rgb(57 123 53 / 5%) 0,
+        rgb(57 123 53 / 20%) 220px,
+        rgb(57 123 53 / 100%) 400px
+      ),
+      url("../assets/About.png") 45% 0 / auto 410px no-repeat,
+      var(--green);
+  }
+
+  .about::before {
+    height: 24px;
+    background: var(--red);
+    mask-size: calc(100% / 12) 100%;
+  }
+
+  .about-text {
+    grid-column: 1;
+  }
+
+  .about-text h2 {
+    font-size: 40px;
+  }
+}

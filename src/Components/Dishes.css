@@ -56,3 +56,49 @@
   line-height: 1.45;
   text-wrap: balance;
 }
+
+/* tablet e celular: dois pratos por linha */
+@media (max-width: 960px) {
+  .dishes {
+    padding: 96px 40px 110px;
+  }
+
+  .dishes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 130px 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dishes {
+    padding: 72px 20px 80px;
+  }
+
+  .dishes h2 {
+    margin-bottom: 96px;
+    padding: 14px 24px;
+    font-size: clamp(20px, 6.4vw, 28px);
+    text-align: center;
+  }
+
+  .dishes-list {
+    gap: 84px 16px;
+  }
+
+  .dish {
+    padding: 0 12px 24px;
+  }
+
+  .dish-photo {
+    margin-top: -52px;
+  }
+
+  .dish h3 {
+    margin-top: 18px;
+    font-size: 24px;
+  }
+
+  .dish p {
+    font-size: 16px;
+  }
+}

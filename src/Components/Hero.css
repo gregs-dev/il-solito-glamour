@@ -89,3 +89,75 @@
 .hero-bubble:hover {
   transform: scale(1.06) rotate(-2deg);
 }
+
+/* tablet */
+@media (max-width: 960px) {
+  .hero {
+    min-height: min(calc(100svh - 118px), 720px);
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+  }
+}
+
+/* celular: a bandeira deita, e cada cor vira uma faixa */
+@media (max-width: 640px) {
+  .hero {
+    --plate: min(66vw, 36svh);
+    display: block;
+    min-height: 0;
+    padding: 0 0 56px;
+    background: var(--red);
+  }
+
+  .hero-title {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--white);
+    font-size: min(17vw, 88px);
+    perspective: none;
+  }
+
+  .hero-left,
+  .hero-right {
+    width: 100%;
+    margin: 0;
+    padding: 28px 20px;
+    transform: none;
+  }
+
+  .hero-left {
+    background: var(--green);
+    text-align: left;
+  }
+
+  .hero-right {
+    background: var(--red);
+    text-align: right;
+  }
+
+  .hero-plate {
+    position: relative;
+    margin: -24px 0 -36px;
+  }
+
+  .hero-subtitle {
+    max-width: 380px;
+    margin-inline: auto;
+    padding: 0 20px;
+    font-size: 20px;
+  }
+
+  .hero-bubble {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    display: block;
+    width: fit-content;
+    margin: 24px auto 0;
+  }
+
+  .hero-bubble::before {
+    display: none;
+  }
+}
