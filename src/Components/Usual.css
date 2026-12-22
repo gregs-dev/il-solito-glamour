@@ -28,12 +28,8 @@
 }
 
 .usual-ticket {
-  padding: 40px 40px 56px;
+  padding: 40px;
   background: var(--white);
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
-    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0)
-      0 100% / 16px 12px repeat-x;
 }
 
 .ticket-head {
@@ -159,7 +155,7 @@
   }
 
   .usual-ticket {
-    padding: 28px 24px 44px;
+    padding: 28px 24px;
   }
 
   .ticket-dish {
