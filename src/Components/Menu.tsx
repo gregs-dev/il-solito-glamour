@@ -1,0 +1,52 @@
+import { categories, menu } from "../menu";
+import "./Menu.css";
+import { useState } from "react";
+
+const filters = ["All", ...categories];
+
+export function Menu() {
+  const [filter, setFilter] = useState("All");
+  const visible = categories.filter(
+    (category) => filter === "All" || filter === category,
+  );
+  return (
+    <section id="menu" className="menu">
+      <div className="menu-top">
+        <h2>Menu</h2>
+        <div className="menu-filters">
+          {filters.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={filter === name}
+              onClick={() => setFilter(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="menu-groups">
+        {visible.map((category) => (
+          <div key={category}>
+            <h3>{category}</h3>
+            <ul>
+              {menu
+                .filter((item) => item.category === category)
+                .map((item) => (
+                  <li key={item.name}>
+                    <div>
+                      <p className="menu-name">{item.name}</p>
+                      <p className="menu-note">{item.description}</p>
+                    </div>
+                    <p className="menu-price">R$ {item.price}</p>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

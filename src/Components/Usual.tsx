@@ -1,0 +1,62 @@
+import logo from "../assets/Logo.png";
+import { menu } from "../menu";
+import { countOrders, findUsual } from "../usual";
+import "./Usual.css";
+
+const pastOrder = [
+  "Tiramisù",
+  "Spaghetti alla Carbonara",
+  "Spaghetti alla Carbonara",
+  "Espresso",
+  "Spaghetti alla Carbonara",
+];
+
+export function Usual() {
+  const usual = findUsual(pastOrder);
+  const times = countOrders(pastOrder)[usual];
+  const dish = menu.find((item) => item.name === usual);
+
+  return (
+    <section id="theusual" className="usual">
+      <div className="usual-text">
+        <h2>Next time, just ask for the usual</h2>
+        <p>
+          We remember what you order most. You check it, confirm it, and the
+          kitchen gets started.
+        </p>
+      </div>
+
+      <div className="usual-shadow">
+        <div className="usual-ticket">
+          <header className="ticket-head">
+            <img src={logo} alt="" />
+            <h3>Good to see you again, Ana</h3>
+          </header>
+
+          <div className="ticket-item">
+            <p className="ticket-dish">{usual}</p>
+            <p className="ticket-price">R$ {dish?.price}</p>
+            <p className="ticket-note">{dish?.description}</p>
+          </div>
+
+          <dl className="ticket-info">
+            <dt>Times ordered</dt>
+            <dd>{times}</dd>
+            <dt>Total</dt>
+            <dd>R$ {dish?.price}</dd>
+          </dl>
+
+          <div className="ticket-actions">
+            <button type="button" className="ticket-edit">
+              Edit
+            </button>
+            <button type="button" className="ticket-button">
+              Order the usual
+            </button>
+          </div>
+          <p className="ticket-hint">You review everything before it is sent.</p>
+        </div>
+      </div>
+    </section>
+  );
+}

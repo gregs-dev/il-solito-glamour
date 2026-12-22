@@ -1,0 +1,144 @@
+.usual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 96px;
+  align-items: center;
+  padding: 140px 64px;
+  background: var(--red);
+}
+
+.usual-text h2 {
+  margin-bottom: 24px;
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.usual-text p {
+  max-width: 480px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.usual-shadow {
+  justify-self: center;
+  width: 100%;
+  max-width: 480px;
+  filter: drop-shadow(0 20px 24px rgb(20 39 28 / 28%));
+}
+
+.usual-ticket {
+  padding: 40px 40px 56px;
+  background: var(--white);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0)
+      0 100% / 16px 12px repeat-x;
+}
+
+.ticket-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 24px;
+  border-bottom: 2px dashed rgb(20 39 28 / 35%);
+}
+
+.ticket-head img {
+  width: 48px;
+}
+
+.ticket-head h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.ticket-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 28px 0;
+}
+
+.ticket-dish {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.ticket-price {
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ticket-note {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.ticket-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 20px 0 28px;
+  border-top: 2px dashed rgb(20 39 28 / 35%);
+  font-size: 18px;
+}
+
+.ticket-info dd {
+  text-align: right;
+}
+
+.ticket-info dt:last-of-type,
+.ticket-info dd:last-of-type {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ticket-button {
+  display: block;
+  padding: 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.3s ease;
+}
+
+.ticket-button:hover {
+  background: var(--green);
+}
+
+.ticket-hint {
+  margin-top: 14px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.usual-ticket button {
+  width: 100%;
+  border: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ticket-actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+}
+
+.usual-ticket .ticket-edit {
+  padding: 16px 28px;
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+}

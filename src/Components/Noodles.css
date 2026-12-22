@@ -1,0 +1,60 @@
+.noodles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.noodle {
+  position: absolute;
+  top: 0;
+  width: 40px;
+  height: 100%;
+  transform: translateY(-100%);
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.noodles-visible .noodle {
+  transform: translateY(0);
+}
+
+.noodle g {
+  animation: noodle-fall linear infinite;
+}
+
+.noodle path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.noodle-edge {
+  stroke: #c98a1b;
+  stroke-width: 15;
+}
+
+.noodle-body {
+  stroke: #f6d264;
+  stroke-width: 12;
+}
+
+@keyframes noodle-fall {
+  to {
+    transform: translateY(160px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noodle {
+    transition: none;
+  }
+
+  .noodle g {
+    animation: none;
+  }
+}
+
+.noodle-shine {
+  stroke: #fae6ae;
+  stroke-width: 4;
+}

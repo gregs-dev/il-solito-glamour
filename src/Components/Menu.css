@@ -1,0 +1,111 @@
+.menu {
+  padding: 120px 64px 140px;
+  background: var(--white);
+}
+
+.menu-top {
+  display: flex;
+flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.menu-top h2 {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+
+}
+
+.menu-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.menu-filters button {
+  padding: 12px 22px;
+  border: 2px solid var(--text);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.menu-filters button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--white);
+}
+
+.menu-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 96px;
+}
+
+.menu-groups h3 {
+  margin-bottom: 8px;
+  color: var(--green);
+  font-size: 32px;
+}
+
+.menu-groups ul {
+  padding: 0;
+  list-style: none;
+}
+
+.menu-groups li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgb(20 39 28 / 20%);
+}
+
+.menu-name,
+.menu-price {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.menu-note {
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+.menu-add {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.menu-add svg {
+  width: 24px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.menu-add:hover {
+  background: var(--green);
+}
+
+.menu-add:hover svg {
+  stroke: var(--white);
+}
+
+.menu-groups>div:only-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}

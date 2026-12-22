@@ -1,0 +1,35 @@
+:root {
+  --green: #397b35;
+  --white: #ffffff;
+  --red: #ff6347;
+  --text: #14271c;
+  --green-light: #2fbf71;
+  --red-light: #ff5a5f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

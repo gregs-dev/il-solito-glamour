@@ -1,0 +1,91 @@
+.hero {
+  --plate: min(34vw, 62svh);
+  position: relative;
+  min-height: calc(100svh - 74px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 0;
+  overflow: hidden;
+  background: linear-gradient(90deg,
+      var(--green) 33.33%,
+      var(--white) 33.33% 66.66%,
+      var(--red) 66.66%);
+}
+
+.hero-title {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  color: var(--white);
+  font-size: clamp(40px, 7.5vw, 150px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+    perspective: 900px;
+}
+
+.hero-plate {
+  width: var(--plate);
+  justify-self: center;
+  max-width: none;
+  clip-path: circle(43.4% at 49.9% 47.3%);
+  transform-origin: 49.9% 47.3%;
+  transition: transform 5s ease;
+}
+
+.hero-plate:hover {
+  transform: rotate(360deg);
+}
+
+.hero-left {
+  justify-self: end;
+  margin-right: 2vw;
+  text-align: right;
+  transform-origin: right center;
+  transform: rotateY(25deg);
+}
+
+.hero-right {
+  justify-self: start;
+  margin-left: 2vw;
+  transform-origin: left center;
+  transform: rotateY(-25deg);
+}
+
+.hero-subtitle {
+  max-width: 28vw;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.hero-bubble {
+  position: absolute;
+  left: calc(50% + var(--plate) * 0.28);
+  bottom: calc(50% + 48px + var(--plate) * 0.36);
+  padding: 16px 28px;
+  border-radius: 28px;
+  background: var(--text);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 700;
+  transform-origin: left bottom;
+  transition: transform 0.3s ease;
+}
+
+.hero-bubble::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: -10px;
+  width: 28px;
+  height: 28px;
+  background: inherit;
+  clip-path: polygon(20% 0, 100% 40%, 0 100%);
+}
+
+.hero-bubble:hover {
+  transform: scale(1.06) rotate(-2deg);
+}
