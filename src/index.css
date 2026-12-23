@@ -34,6 +34,72 @@ a {
   text-decoration: none;
 }
 
+/* botão verde com a bolinha que cresce: View menu, Review order e Order the usual */
+.cta {
+  --dot: 36px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px calc(var(--dot) + 16px) 14px 20px;
+  border-radius: 999px;
+  background: var(--green-light);
+  color: var(--white);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.4s ease;
+}
+
+/* a bolinha */
+.cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - var(--dot) / 2);
+  right: 6px;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--green);
+  transition: transform 0.5s ease;
+}
+
+/* a seta */
+.cta::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: var(--dot);
+  line-height: var(--dot);
+  text-align: center;
+  transform: translateY(-50%);
+  transition: transform 0.4s ease;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+}
+
+.cta:hover::before {
+  transform: scale(18);
+}
+
+.cta:hover::after {
+  transform: translate(3px, -50%);
+}
+
+/* celulares bem pequenos: sem a bolinha, para o texto caber */
+@media (max-width: 360px) {
+  .cta {
+    padding: 14px;
+  }
+
+  .cta::before,
+  .cta::after {
+    display: none;
+  }
+}
+
 /* os links param abaixo da navbar, que fica mais alta no celular */
 @media (max-width: 960px) {
   html {

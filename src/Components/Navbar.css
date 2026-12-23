@@ -61,21 +61,6 @@ background: rgb(255 255 255 / 12%);
   gap: 48px;
 }
 
-.button {
-  padding: 12px 24px;
-  border-radius: 6px;
-  background: var(--green);
-  color: var(--white);
-  font-weight: 700;
-    transition: transform 0.4s ease, background 0.4s ease;
-}
-
-.button:hover {
-background: var(--red);
-  transform: translateY(-3px);
-color:var(--text)
-}
-
 .letter-i {
   color: var(--green-light);
 }
@@ -152,10 +137,6 @@ color:var(--text)
   .navbar-links a {
     padding: 12px 4px;
   }
-
-  .button {
-    padding: 12px 18px;
-  }
 }
 
 /* celulares bem pequenos */
@@ -163,9 +144,5 @@ color:var(--text)
   .navbar-brand h3 {
     font-size: 22px;
     letter-spacing: 1px;
-  }
-
-  .button {
-    padding: 12px;
   }
 }

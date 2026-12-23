@@ -50,7 +50,7 @@ export function Navbar() {
         ))}
       </nav>
       <div className="navbar-actions">
-        <a href="#menu" className="button">
+        <a href="#menu" className="cta">
           View menu
         </a>
       </div>

@@ -50,7 +50,7 @@ export function Usual() {
             <button type="button" className="ticket-edit">
               Edit
             </button>
-            <button type="button" className="ticket-button">
+            <button type="button" className="cta">
               Order the usual
             </button>
           </div>

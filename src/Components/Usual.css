@@ -94,22 +94,6 @@
   font-weight: 700;
 }
 
-.ticket-button {
-  display: block;
-  padding: 18px;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--white);
-  font-size: 18px;
-  font-weight: 700;
-  text-align: center;
-  transition: background 0.3s ease;
-}
-
-.ticket-button:hover {
-  background: var(--green);
-}
-
 .ticket-hint {
   margin-top: 14px;
   font-size: 15px;

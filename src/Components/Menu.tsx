@@ -3,8 +3,11 @@ import "./Menu.css";
 import { useState } from "react";
 
 const filters = ["All", ...categories];
+type MenuProps = {
+  onAdd: (name: string) => void;
+};
 
-export function Menu() {
+export function Menu({ onAdd }: MenuProps) {
   const [filter, setFilter] = useState("All");
   const visible = categories.filter(
     (category) => filter === "All" || filter === category,
@@ -41,6 +44,16 @@ export function Menu() {
                       <p className="menu-note">{item.description}</p>
                     </div>
                     <p className="menu-price">R$ {item.price}</p>
+                    <button
+                      type="button"
+                      className="menu-add"
+                      aria-label={`Add ${item.name}`}
+                      onClick={() => onAdd(item.name)}
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </button>
                   </li>
                 ))}
             </ul>
