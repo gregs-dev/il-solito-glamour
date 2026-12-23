@@ -16,13 +16,18 @@ function App() {
     const position = cart.indexOf(name);
     setCart(cart.filter((_, index) => index !== position));
   }
+
+  function editUsual(name: string) {
+    if (cart.includes(name)) return;
+    addToCart(name);
+  }
   return (
     <>
       <Navbar />
       <Hero />
       <About />
       <Dishes />
-      <Usual />
+      <Usual onEdit={editUsual} />
       <Menu onAdd={addToCart} />
       <Cart cart={cart} onAdd={addToCart} onRemove={removeFromCart} />
     </>
