@@ -1,6 +1,5 @@
-import { menu } from "../menu";
 import { Link } from "react-router";
-import { countOrders } from "../usual";
+import { getOrder } from "../order";
 import "./Cart.css";
 
 type CartProps = {
@@ -9,14 +8,8 @@ type CartProps = {
   onRemove: (name: string) => void;
 };
 export function Cart({ cart, onAdd, onRemove }: CartProps) {
-  const count = countOrders(cart);
+  const { count, items, total } = getOrder(cart);
 
-  const items = menu.filter((item) => count[item.name]);
-
-  let total = 0;
-  for (const item of items) {
-    total += item.price * count[item.name];
-  }
   return (
     <aside
       className={cart.length > 0 ? "cart cart-open" : "cart"}

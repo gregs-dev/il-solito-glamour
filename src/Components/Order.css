@@ -1,0 +1,82 @@
+.order {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 74px);
+  padding: 64px 20px;
+  background: var(--red);
+}
+
+.order-ticket {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+  max-width: 560px;
+  padding: 48px;
+  background: var(--white);
+  box-shadow: 0 20px 24px rgb(20 39 28 / 28%);
+}
+
+.order-ticket h1 {
+  padding-bottom: 44px;
+  background: url("../assets/Pasta.svg") left bottom / 112px 20px round
+    no-repeat;
+  font-size: clamp(36px, 6vw, 52px);
+  line-height: 1.05;
+  text-align: center;
+}
+
+.order-items {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  font-size: 20px;
+}
+
+.order-items li,
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.order-items li span:last-child,
+.order-total span:last-child {
+  white-space: nowrap;
+}
+
+.order-total {
+  padding-top: 44px;
+  background: url("../assets/Pasta.svg") left top / 112px 20px round no-repeat;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.order-ticket .cta {
+  border: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.order-back {
+  justify-self: center;
+  padding: 10px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .order {
+    min-height: calc(100svh - 104px);
+    padding: 32px 20px;
+  }
+
+  .order-ticket {
+    padding: 32px 24px;
+  }
+
+  .order-items {
+    font-size: 18px;
+  }
+}
