@@ -17,7 +17,7 @@ export function Order({ cart }: OrderProps) {
 
   useEffect(() => {
     if (done) return;
-    const timer = setTimeout(() => setTyped(typed + 1), 100);
+    const timer = setTimeout(() => setTyped(typed + 1), 50);
     return () => clearTimeout(timer);
   }, [typed, done]);
 
@@ -27,11 +27,15 @@ export function Order({ cart }: OrderProps) {
         <h1>Your order</h1>
 
         <ul className="order-items">
-          {items.map((item) => {
+          {items.map((item, index) => {
             const line = `${count[item.name]}x ${item.name}`;
+            const start = lines.slice(0, index).join("").length;
+            const text = line.slice(0, Math.max(0, typed - start));
+
             return (
               <li key={item.name}>
-                <span>{line.slice(0, typed)}</span>
+                <span>{text}</span>
+
                 <span>R$ {item.price * count[item.name]}</span>
               </li>
             );
