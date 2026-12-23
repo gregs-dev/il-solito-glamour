@@ -59,7 +59,7 @@ function App() {
             </>
           }
         />
-        <Route path="/order" element={<Order cart={cart} />} />
+        <Route path="/order" element={<Order cart={cart} onSend={clearCart} />} />
       </Routes>
     </>
   );

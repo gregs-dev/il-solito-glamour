@@ -90,3 +90,10 @@
 .order-hidden {
   visibility: hidden;
 }
+
+/* o texto das telas de enviado e de pedido vazio */
+.order-message {
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: center;
+}

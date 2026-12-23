@@ -5,11 +5,13 @@ import "./Order.css";
 
 type OrderProps = {
   cart: string[];
+  onSend: () => void;
 };
 
-export function Order({ cart }: OrderProps) {
+export function Order({ cart, onSend }: OrderProps) {
   const { count, items, total } = getOrder(cart);
   const [typed, setTyped] = useState(0);
+  const [sent, setSent] = useState(false);
 
   const lines = items.map((item) => `${count[item.name]}x ${item.name}`);
   const size = lines.join("").length;
@@ -20,6 +22,39 @@ export function Order({ cart }: OrderProps) {
     const timer = setTimeout(() => setTyped(typed + 1), 50);
     return () => clearTimeout(timer);
   }, [typed, done]);
+
+  function send() {
+    setSent(true);
+    onSend();
+  }
+
+  if (sent) {
+    return (
+      <main className="order">
+        <div className="order-ticket">
+          <h1>Order sent!</h1>
+          <p className="order-message">The kitchen is already on it.</p>
+          <Link to="/" className="order-back">
+            Back to the menu
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  if (cart.length === 0) {
+    return (
+      <main className="order">
+        <div className="order-ticket">
+          <h1>Your order is empty</h1>
+          <p className="order-message">Pick something from the menu first.</p>
+          <Link to="/" className="order-back">
+            Back to the menu
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="order">
@@ -45,10 +80,16 @@ export function Order({ cart }: OrderProps) {
         </ul>
 
         <p className="order-total">
+          <span>Total</span>
           <span className={done ? "" : "order-hidden"}>R$ {total}</span>
         </p>
 
-        <button type="button" className="cta" disabled={!done}>
+        <button
+          type="button"
+          className="cta"
+          disabled={!done}
+          onClick={() => send()}
+        >
           Send to the kitchen
         </button>
         <Link to="/" className="order-back">
