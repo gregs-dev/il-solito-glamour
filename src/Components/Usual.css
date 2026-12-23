@@ -159,3 +159,10 @@
     font-size: 16px;
   }
 }
+
+
+@media (max-width: 480px) {
+  .ticket-actions {
+    grid-template-columns: 1fr;
+  }
+}

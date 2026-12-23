@@ -18,7 +18,10 @@ function App() {
   }
 
   function editUsual(name: string) {
-    if (cart.includes(name)) return;
+    if (cart.includes(name)) {
+      setCart(cart.filter((item) => item !== name));
+      return;
+    }
     addToCart(name);
   }
   return (
@@ -27,7 +30,7 @@ function App() {
       <Hero />
       <About />
       <Dishes />
-      <Usual onEdit={editUsual} />
+      <Usual cart={cart} onEdit={editUsual} />
       <Menu onAdd={addToCart} />
       <Cart cart={cart} onAdd={addToCart} onRemove={removeFromCart} />
     </>

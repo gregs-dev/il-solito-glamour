@@ -4,6 +4,8 @@ import { countOrders, findUsual } from "../usual";
 import "./Usual.css";
 
 type UsualProps = {
+  cart: string[];
+
   onEdit: (name: string) => void;
 };
 
@@ -15,7 +17,7 @@ const pastOrder = [
   "Spaghetti alla Carbonara",
 ];
 
-export function Usual({ onEdit }: UsualProps) {
+export function Usual({ cart, onEdit }: UsualProps) {
   const usual = findUsual(pastOrder);
   const times = countOrders(pastOrder)[usual];
   const dish = menu.find((item) => item.name === usual);
@@ -56,7 +58,7 @@ export function Usual({ onEdit }: UsualProps) {
               className="ticket-edit"
               onClick={() => onEdit(usual)}
             >
-              Edit
+              {cart.includes(usual) ? "Remove" : "Add"}
             </button>
             <button type="button" className="cta">
               Order the usual
