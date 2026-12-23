@@ -20,6 +20,14 @@ function App() {
     setCart(cart.filter((_, index) => index !== position));
   }
 
+  function deleteFromCart(name: string) {
+    setCart(cart.filter((item) => item !== name));
+  }
+
+  function clearCart() {
+    setCart([]);
+  }
+
   function editUsual(name: string) {
     if (cart.includes(name)) {
       setCart(cart.filter((item) => item !== name));
@@ -41,7 +49,13 @@ function App() {
               <Usual cart={cart} onEdit={editUsual} />
               <Menu onAdd={addToCart} />
               <Footer />
-              <Cart cart={cart} onAdd={addToCart} onRemove={removeFromCart} />
+              <Cart
+                cart={cart}
+                onAdd={addToCart}
+                onRemove={removeFromCart}
+                onDelete={deleteFromCart}
+                onClear={clearCart}
+              />
             </>
           }
         />

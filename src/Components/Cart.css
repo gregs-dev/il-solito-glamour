@@ -58,7 +58,7 @@ visibility: hidden;
 
 .cart-items li {
   display: grid;
-  grid-template-columns: 1fr 40px 24px 40px;
+  grid-template-columns: 1fr 40px 24px 40px 40px;
   gap: 8px;
   align-items: center;
   padding: 8px 0;
@@ -93,4 +93,92 @@ visibility: hidden;
 .cart-open {
   visibility: visible;
   transform: translate(-50%, 0);
+}
+
+/* o × tira o prato inteiro */
+.cart-items .cart-delete {
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+}
+
+.cart-delete svg {
+  width: 20px;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.cart-items .cart-delete:hover {
+  background: var(--red);
+}
+
+.cart-delete:hover svg {
+  stroke: var(--text);
+}
+
+/* celular: botões um pouco menores, para o nome caber */
+@media (max-width: 480px) {
+  .cart-items li {
+    grid-template-columns: 1fr 34px 20px 34px 34px;
+    gap: 6px;
+  }
+
+  .cart-items button {
+    height: 34px;
+  }
+}
+
+/* a bolinha da lixeira: limpa o pedido inteiro */
+.cart-clear {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--red);
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+/* a bolinha de dentro, que cresce como a do Review order */
+.cart-clear::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--red) 50%, black);
+  transition: transform 0.5s ease;
+}
+
+.cart-clear:hover {
+  transform: translateY(-3px);
+}
+
+.cart-clear:hover::before {
+  transform: scale(1.5);
+}
+
+.cart-clear svg {
+  width: 22px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* celular: o Review order desce e ocupa a linha inteira */
+@media (max-width: 480px) {
+  .cart-review {
+    flex: 0 0 100%;
+    text-align: center;
+  }
 }
