@@ -26,8 +26,8 @@ export function Navbar() {
         ))}
       </nav>
       <div className="navbar-actions">
-        <a href="#menu" className="cta">
-          View menu
+        <a href="/sign-in" className="cta">
+          Sign in
         </a>
       </div>
     </header>
