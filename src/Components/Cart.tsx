@@ -1,5 +1,5 @@
 import { menu } from "../menu";
-
+import { Link } from "react-router";
 import { countOrders } from "../usual";
 import "./Cart.css";
 
@@ -48,9 +48,9 @@ export function Cart({ cart, onAdd, onRemove }: CartProps) {
       <p className="cart-total">
         Total <strong>R$ {total}</strong>
       </p>
-      <a href="/order" className="cta cart-review">
+      <Link to="/order" className="cta cart-review">
         Review order
-      </a>
+      </Link>
     </aside>
   );
 }

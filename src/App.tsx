@@ -7,6 +7,8 @@ import { Usual } from "./Components/Usual";
 import { Menu } from "./Components/Menu";
 import { Cart } from "./Components/Cart";
 import { Footer } from "./Components/Footer";
+import { Route, Routes } from "react-router";
+import { Order } from "./Components/Order";
 
 function App() {
   const [cart, setCart] = useState<string[]>([]);
@@ -28,13 +30,23 @@ function App() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <About />
-      <Dishes />
-      <Usual cart={cart} onEdit={editUsual} />
-      <Menu onAdd={addToCart} />
-      <Footer />
-      <Cart cart={cart} onAdd={addToCart} onRemove={removeFromCart} />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Hero />
+              <About />
+              <Dishes />
+              <Usual cart={cart} onEdit={editUsual} />
+              <Menu onAdd={addToCart} />
+              <Footer />
+              <Cart cart={cart} onAdd={addToCart} onRemove={removeFromCart} />
+            </>
+          }
+        />
+        <Route path="/order" element={<Order cart={cart} />} />
+      </Routes>
     </>
   );
 }
