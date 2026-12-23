@@ -6,6 +6,7 @@ import { Dishes } from "./Components/Dishes";
 import { Usual } from "./Components/Usual";
 import { Menu } from "./Components/Menu";
 import { Cart } from "./Components/Cart";
+import { Footer } from "./Components/Footer";
 
 function App() {
   const [cart, setCart] = useState<string[]>([]);
@@ -32,6 +33,7 @@ function App() {
       <Dishes />
       <Usual cart={cart} onEdit={editUsual} />
       <Menu onAdd={addToCart} />
+      <Footer />
       <Cart cart={cart} onAdd={addToCart} onRemove={removeFromCart} />
     </>
   );

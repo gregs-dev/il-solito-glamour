@@ -1,30 +1,6 @@
 import logo from "../assets/Logo.png";
 import "./Navbar.css";
-
-type NavLink = {
-  label: string;
-  href: string;
-};
-
-const links: NavLink[] = [
-  {
-    label: "About us",
-    href: "#about",
-  },
-
-  {
-    label: "Dishes",
-    href: "#dishes",
-  },
-  {
-    label: "The usual",
-    href: "#theusual",
-  },
-  {
-    label: "Contact",
-    href: "#contact",
-  },
-];
+import { links } from "../links";
 
 export function Navbar() {
   return (
