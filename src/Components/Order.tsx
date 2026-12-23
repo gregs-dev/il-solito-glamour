@@ -36,15 +36,16 @@ export function Order({ cart }: OrderProps) {
               <li key={item.name}>
                 <span>{text}</span>
 
-                <span>R$ {item.price * count[item.name]}</span>
+                <span className={text === line ? "" : "order-hidden"}>
+                  R$ {item.price * count[item.name]}
+                </span>
               </li>
             );
           })}
         </ul>
 
         <p className="order-total">
-          <span>Total</span>
-          <span>R$ {total}</span>
+          <span className={done ? "" : "order-hidden"}>R$ {total}</span>
         </p>
 
         <button type="button" className="cta" disabled={!done}>
