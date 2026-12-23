@@ -80,3 +80,9 @@
     font-size: 18px;
   }
 }
+
+/* o botão espera o pedido terminar de ser escrito */
+.order-ticket .cta:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

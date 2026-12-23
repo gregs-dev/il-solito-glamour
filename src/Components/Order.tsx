@@ -11,10 +11,16 @@ export function Order({ cart }: OrderProps) {
   const { count, items, total } = getOrder(cart);
   const [typed, setTyped] = useState(0);
 
+  const lines = items.map((item) => `${count[item.name]}x ${item.name}`);
+  const size = lines.join("").length;
+  const done = typed >= size;
+
   useEffect(() => {
+    if (done) return;
     const timer = setTimeout(() => setTyped(typed + 1), 100);
     return () => clearTimeout(timer);
-  }, [typed]);
+  }, [typed, done]);
+
   return (
     <main className="order">
       <div className="order-ticket">
@@ -37,7 +43,7 @@ export function Order({ cart }: OrderProps) {
           <span>R$ {total}</span>
         </p>
 
-        <button type="button" className="cta">
+        <button type="button" className="cta" disabled={!done}>
           Send to the kitchen
         </button>
         <Link to="/" className="order-back">
