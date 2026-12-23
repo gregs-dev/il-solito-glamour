@@ -12,6 +12,10 @@ function App() {
   function addToCart(name: string) {
     setCart([...cart, name]);
   }
+  function removeFromCart(name: string) {
+    const position = cart.indexOf(name);
+    setCart(cart.filter((name, index) => index !== position));
+  }
   return (
     <>
       <Navbar />
@@ -20,7 +24,7 @@ function App() {
       <Dishes />
       <Usual />
       <Menu onAdd={addToCart} />
-      <Cart cart={cart} />
+      <Cart cart={cart} onAdd={addToCart} onRemove={removeFromCart} />
     </>
   );
 }

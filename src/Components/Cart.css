@@ -1,5 +1,6 @@
 .cart {
   position: fixed;
+  flex-wrap: wrap;
   bottom: 20px;
   left: 50%;
   z-index: 20;
@@ -42,4 +43,47 @@
     padding-left: 14px;
     font-size: 16px;
   }
+}
+
+/* a lista ocupa a linha de cima inteira */
+.cart-items {
+  flex: 0 0 100%;
+  max-height: 32svh;
+  padding-right: 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.cart-items li {
+  display: grid;
+  grid-template-columns: 1fr 40px 24px 40px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+}
+
+.cart-items strong {
+  text-align: center;
+}
+
+.cart-items button {
+  height: 40px;
+  border: 2px solid var(--green-light);
+  border-radius: 50%;
+  background: none;
+  color: var(--white);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart-items button:hover {
+  background: var(--green);
+}
+
+/* o total encolhe para o botão ficar do lado */
+.cart-total {
+  flex: 1 1 0;
 }
