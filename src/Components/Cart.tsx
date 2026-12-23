@@ -17,10 +17,11 @@ export function Cart({ cart, onAdd, onRemove }: CartProps) {
   for (const item of items) {
     total += item.price * count[item.name];
   }
-  if (cart.length === 0) return null;
-
   return (
-    <aside className="cart" aria-label="Your order">
+    <aside
+      className={cart.length > 0 ? "cart cart-open" : "cart"}
+      aria-label="Your order"
+    >
       <ul className="cart-items">
         {items.map((item) => (
           <li key={item.name}>

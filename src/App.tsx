@@ -14,7 +14,7 @@ function App() {
   }
   function removeFromCart(name: string) {
     const position = cart.indexOf(name);
-    setCart(cart.filter((name, index) => index !== position));
+    setCart(cart.filter((_, index) => index !== position));
   }
   return (
     <>
