@@ -38,6 +38,15 @@ export function Usual({ cart, onEdit, pastOrder, onOrder, user }: UsualProps) {
                 Sign in
               </Link>
             </div>
+          ) : pastOrder.length === 0 ? (
+            <div className="ticket-guest">
+              <img src={logo} alt="" />
+              <h3>Nice to meet you, {user}</h3>
+              <p>Order your first dish and it will show up here.</p>
+              <Link to="/#menu" className="cta">
+                See the menu
+              </Link>
+            </div>
           ) : (
             <>
               <header className="ticket-head">
