@@ -10,8 +10,17 @@ import { Footer } from "./Components/Footer";
 import { Route, Routes } from "react-router";
 import { Order } from "./Components/Order";
 
+const firstOrders = [
+  "Tiramisù",
+  "Spaghetti alla Carbonara",
+  "Spaghetti alla Carbonara",
+  "Espresso",
+  "Spaghetti alla Carbonara",
+];
+
 function App() {
   const [cart, setCart] = useState<string[]>([]);
+  const [pastOrder, setPastOrder] = useState<string[]>(firstOrders);
   function addToCart(name: string) {
     setCart([...cart, name]);
   }
@@ -26,6 +35,12 @@ function App() {
 
   function clearCart() {
     setCart([]);
+  }
+
+  function sendOrder() {
+    setPastOrder([...pastOrder, ...cart]);
+
+    clearCart();
   }
 
   function editUsual(name: string) {
@@ -46,7 +61,11 @@ function App() {
               <Hero />
               <About />
               <Dishes />
-              <Usual cart={cart} onEdit={editUsual} />
+              <Usual
+                cart={cart}
+                pastOrder={pastOrder}
+                onEdit={editUsual}
+              />{" "}
               <Menu onAdd={addToCart} />
               <Footer />
               <Cart
@@ -59,7 +78,10 @@ function App() {
             </>
           }
         />
-        <Route path="/order" element={<Order cart={cart} onSend={clearCart} />} />
+        <Route
+          path="/order"
+          element={<Order cart={cart} onSend={sendOrder} />}
+        />
       </Routes>
     </>
   );

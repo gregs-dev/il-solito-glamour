@@ -5,19 +5,11 @@ import "./Usual.css";
 
 type UsualProps = {
   cart: string[];
-
+  pastOrder: string[];
   onEdit: (name: string) => void;
 };
 
-const pastOrder = [
-  "Tiramisù",
-  "Spaghetti alla Carbonara",
-  "Spaghetti alla Carbonara",
-  "Espresso",
-  "Spaghetti alla Carbonara",
-];
-
-export function Usual({ cart, onEdit }: UsualProps) {
+export function Usual({ cart, onEdit, pastOrder }: UsualProps) {
   const usual = findUsual(pastOrder);
   const times = countOrders(pastOrder)[usual];
   const dish = menu.find((item) => item.name === usual);
