@@ -7,7 +7,7 @@ import { Usual } from "./Components/Usual";
 import { Menu } from "./Components/Menu";
 import { Cart } from "./Components/Cart";
 import { Footer } from "./Components/Footer";
-import { Route, Routes } from "react-router";
+import { Route, Routes, useNavigate } from "react-router";
 import { Order } from "./Components/Order";
 
 const firstOrders = [
@@ -19,6 +19,7 @@ const firstOrders = [
 ];
 
 function App() {
+  const navigate = useNavigate();
   const [cart, setCart] = useState<string[]>([]);
   const [pastOrder, setPastOrder] = useState<string[]>(firstOrders);
   function addToCart(name: string) {
@@ -50,6 +51,14 @@ function App() {
     }
     addToCart(name);
   }
+
+  function orderUsual(name: string) {
+    if (!cart.includes(name)) {
+      addToCart(name);
+    }
+    navigate("/order");
+  }
+
   return (
     <>
       <Navbar />
@@ -65,6 +74,7 @@ function App() {
                 cart={cart}
                 pastOrder={pastOrder}
                 onEdit={editUsual}
+                onOrder={orderUsual}
               />{" "}
               <Menu onAdd={addToCart} />
               <Footer />

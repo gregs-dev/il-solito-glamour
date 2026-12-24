@@ -7,9 +7,10 @@ type UsualProps = {
   cart: string[];
   pastOrder: string[];
   onEdit: (name: string) => void;
+  onOrder: (name: string) => void;
 };
 
-export function Usual({ cart, onEdit, pastOrder }: UsualProps) {
+export function Usual({ cart, onEdit, pastOrder, onOrder }: UsualProps) {
   const usual = findUsual(pastOrder);
   const times = countOrders(pastOrder)[usual];
   const dish = menu.find((item) => item.name === usual);
@@ -52,7 +53,11 @@ export function Usual({ cart, onEdit, pastOrder }: UsualProps) {
             >
               {cart.includes(usual) ? "Remove" : "Add"}
             </button>
-            <button type="button" className="cta">
+            <button
+              type="button"
+              className="cta"
+              onClick={() => onOrder(usual)}
+            >
               Order the usual
             </button>
           </div>
