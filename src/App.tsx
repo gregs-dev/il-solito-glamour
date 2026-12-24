@@ -7,8 +7,9 @@ import { Usual } from "./Components/Usual";
 import { Menu } from "./Components/Menu";
 import { Cart } from "./Components/Cart";
 import { Footer } from "./Components/Footer";
-import { Route, Routes, useNavigate } from "react-router";
+import { Route, Routes, useNavigate, useLocation } from "react-router";
 import { Order } from "./Components/Order";
+import { SignIn } from "./Components/SignIn";
 import { save, load } from "./storage";
 
 const firstOrders = [
@@ -21,19 +22,27 @@ const firstOrders = [
 
 function App() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [cart, setCart] = useState<string[]>(() => load("cart", []));
   const [pastOrder, setPastOrder] = useState<string[]>(() =>
     load("pastOrder", firstOrders),
   );
+  const [user, setUser] = useState("");
 
   useEffect(() => {
     save("cart", cart);
     save("pastOrder", pastOrder);
   }, [cart, pastOrder]);
 
+  useEffect(() => {
+    if (location.hash === "") return;
+    document.querySelector(location.hash)?.scrollIntoView();
+  }, [location]);
+
   function addToCart(name: string) {
     setCart([...cart, name]);
   }
+
   function removeFromCart(name: string) {
     const position = cart.indexOf(name);
     setCart(cart.filter((_, index) => index !== position));
@@ -49,7 +58,6 @@ function App() {
 
   function sendOrder() {
     setPastOrder([...pastOrder, ...cart]);
-
     clearCart();
   }
 
@@ -68,9 +76,14 @@ function App() {
     navigate("/order");
   }
 
+  function signIn(name: string) {
+    setUser(name);
+    navigate("/#theusual");
+  }
+
   return (
     <>
-      <Navbar />
+      <Navbar user={user} />
       <Routes>
         <Route
           path="/"
@@ -84,7 +97,7 @@ function App() {
                 pastOrder={pastOrder}
                 onEdit={editUsual}
                 onOrder={orderUsual}
-              />{" "}
+              />
               <Menu onAdd={addToCart} />
               <Footer />
               <Cart
@@ -101,6 +114,7 @@ function App() {
           path="/order"
           element={<Order cart={cart} onSend={sendOrder} />}
         />
+        <Route path="/sign-in" element={<SignIn onSignIn={signIn} />} />
       </Routes>
     </>
   );

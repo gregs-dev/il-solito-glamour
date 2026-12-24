@@ -1,0 +1,69 @@
+.signin {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 74px);
+  padding: 48px 20px;
+  background: var(--green);
+}
+
+.signin-card {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+  padding: 48px;
+  background: var(--white);
+}
+
+.signin-card h1 {
+  margin-bottom: 8px;
+  padding-bottom: 44px;
+  background: url("../assets/Pasta.svg") left bottom / 112px 20px round
+    no-repeat;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.05;
+  text-align: center;
+}
+
+.signin-card label {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.signin-card input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--text);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 18px;
+}
+
+.signin-card input:focus {
+  border-color: var(--green);
+  outline: 3px solid var(--green-light);
+}
+
+.signin-card .cta {
+  margin-top: 8px;
+  border: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.signin-card .cta:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .signin {
+    min-height: calc(100svh - 104px);
+  }
+
+  .signin-card {
+    padding: 32px 24px;
+  }
+}

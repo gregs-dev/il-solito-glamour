@@ -6,19 +6,19 @@ export type NavLink = {
 export const links: NavLink[] = [
   {
     label: "About us",
-    href: "#about",
+    href: "/#about",
   },
 
   {
     label: "Dishes",
-    href: "#dishes",
+    href: "/#dishes",
   },
   {
     label: "The usual",
-    href: "#theusual",
+    href: "/#theusual",
   },
   {
     label: "Contact",
-    href: "#contact",
+    href: "/#contact",
   },
 ];

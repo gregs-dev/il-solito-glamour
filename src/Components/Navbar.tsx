@@ -1,8 +1,13 @@
 import logo from "../assets/Logo.png";
 import "./Navbar.css";
 import { links } from "../links";
+import { Link } from "react-router";
 
-export function Navbar() {
+type NavbarProps = {
+  user: string;
+};
+
+export function Navbar({ user }: NavbarProps) {
   return (
     <header className="navbar">
       <div className="navbar-brand">
@@ -20,15 +25,19 @@ export function Navbar() {
       </div>
       <nav className="navbar-links">
         {links.map((link) => (
-          <a key={link.href} href={link.href}>
+          <Link key={link.href} to={link.href}>
             {link.label}
-          </a>
+          </Link>
         ))}
       </nav>
       <div className="navbar-actions">
-        <a href="/sign-in" className="cta">
-          Sign in
-        </a>
+        {user === "" ? (
+          <Link to="/sign-in" className="cta">
+            Sign in
+          </Link>
+        ) : (
+          <p>Ciao, {user}!</p>
+        )}
       </div>
     </header>
   );
