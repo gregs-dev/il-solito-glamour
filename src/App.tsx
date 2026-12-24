@@ -29,6 +29,7 @@ function App() {
   useEffect(() => {
     if (location.hash === "") return;
     document.querySelector(location.hash)?.scrollIntoView();
+    window.history.replaceState(window.history.state, "", "/");
   }, [location]);
 
   function addToCart(name: string) {
