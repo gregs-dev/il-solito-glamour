@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "./Components/Navbar";
 import { Hero } from "./Components/Hero";
 import { About } from "./Components/About";
@@ -9,6 +9,7 @@ import { Cart } from "./Components/Cart";
 import { Footer } from "./Components/Footer";
 import { Route, Routes, useNavigate } from "react-router";
 import { Order } from "./Components/Order";
+import { save, load } from "./storage";
 
 const firstOrders = [
   "Tiramisù",
@@ -20,8 +21,16 @@ const firstOrders = [
 
 function App() {
   const navigate = useNavigate();
-  const [cart, setCart] = useState<string[]>([]);
-  const [pastOrder, setPastOrder] = useState<string[]>(firstOrders);
+  const [cart, setCart] = useState<string[]>(() => load("cart", []));
+  const [pastOrder, setPastOrder] = useState<string[]>(() =>
+    load("pastOrder", firstOrders),
+  );
+
+  useEffect(() => {
+    save("cart", cart);
+    save("pastOrder", pastOrder);
+  }, [cart, pastOrder]);
+
   function addToCart(name: string) {
     setCart([...cart, name]);
   }
