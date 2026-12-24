@@ -8,9 +8,10 @@ type UsualProps = {
   pastOrder: string[];
   onEdit: (name: string) => void;
   onOrder: (name: string) => void;
+  user: string;
 };
 
-export function Usual({ cart, onEdit, pastOrder, onOrder }: UsualProps) {
+export function Usual({ cart, onEdit, pastOrder, onOrder, user }: UsualProps) {
   const usual = findUsual(pastOrder);
   const times = countOrders(pastOrder)[usual];
   const dish = menu.find((item) => item.name === usual);
@@ -29,7 +30,7 @@ export function Usual({ cart, onEdit, pastOrder, onOrder }: UsualProps) {
         <div className="usual-ticket">
           <header className="ticket-head">
             <img src={logo} alt="" />
-            <h3>Good to see you again, Ana</h3>
+            <h3>Good to see you again, {user}</h3>
           </header>
 
           <div className="ticket-item">

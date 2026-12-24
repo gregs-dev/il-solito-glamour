@@ -27,12 +27,12 @@ function App() {
   const [pastOrder, setPastOrder] = useState<string[]>(() =>
     load("pastOrder", firstOrders),
   );
-  const [user, setUser] = useState("");
-
+  const [user, setUser] = useState(() => localStorage.getItem("user") ?? "");
   useEffect(() => {
     save("cart", cart);
     save("pastOrder", pastOrder);
-  }, [cart, pastOrder]);
+    localStorage.setItem("user", user);
+  }, [cart, pastOrder, user]);
 
   useEffect(() => {
     if (location.hash === "") return;
@@ -97,6 +97,7 @@ function App() {
                 pastOrder={pastOrder}
                 onEdit={editUsual}
                 onOrder={orderUsual}
+                user={user}
               />
               <Menu onAdd={addToCart} />
               <Footer />
