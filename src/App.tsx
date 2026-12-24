@@ -12,25 +12,17 @@ import { Order } from "./Components/Order";
 import { SignIn } from "./Components/SignIn";
 import { save, load } from "./storage";
 
-const firstOrders = [
-  "Tiramisù",
-  "Spaghetti alla Carbonara",
-  "Spaghetti alla Carbonara",
-  "Espresso",
-  "Spaghetti alla Carbonara",
-];
-
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
   const [cart, setCart] = useState<string[]>(() => load("cart", []));
-  const [pastOrder, setPastOrder] = useState<string[]>(() =>
-    load("pastOrder", firstOrders),
-  );
   const [user, setUser] = useState(() => localStorage.getItem("user") ?? "");
+  const [pastOrder, setPastOrder] = useState<string[]>(() =>
+    load(`orders-${user}`, []),
+  );
   useEffect(() => {
     save("cart", cart);
-    save("pastOrder", pastOrder);
+    save(`orders-${user}`, pastOrder);
     localStorage.setItem("user", user);
   }, [cart, pastOrder, user]);
 
@@ -78,12 +70,15 @@ function App() {
 
   function signIn(name: string) {
     setUser(name);
+    setPastOrder(load(`orders-${name}`, []));
+
     navigate("/#theusual");
   }
 
   function signOut() {
     setUser("");
-    navigate("/#menu");
+    setPastOrder([]);
+    navigate("/#theusual");
   }
 
   return (
