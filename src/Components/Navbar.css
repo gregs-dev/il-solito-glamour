@@ -1,13 +1,13 @@
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 5px 64px;
   background: var(--text);
   color: var(--white);
-  position: sticky;
-    top: 0;
-    z-index: 10;
 }
 
 .navbar-brand {
@@ -20,24 +20,24 @@
 
 .navbar-brand h3 {
   font-size: 30px;
-    font-weight: 500;
+  font-weight: 500;
   letter-spacing: 5px;
 }
 
 .navbar-logo {
-height: 64px;
+  height: 64px;
   border-radius: 50%;
-  transition: transform 0.8s ease;}
+  transition: transform 0.8s ease;
+}
 
-    .navbar-logo:hover {
-      transform: rotate(360deg);
-    }
+.navbar-logo:hover {
+  transform: rotate(360deg);
+}
 
 .navbar-links {
   grid-column: 2;
   display: flex;
   gap: 8px;
- 
 }
 
 .navbar-links a {
@@ -48,10 +48,10 @@ height: 64px;
 }
 
 .navbar-links a:hover {
-background: rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 12%);
   color: var(--white);
   transform: translateY(-3px);
-   }
+}
 
 .navbar-actions {
   grid-column: 3;
@@ -61,6 +61,7 @@ background: rgb(255 255 255 / 12%);
   gap: 48px;
 }
 
+/* as letras coloridas do nome */
 .letter-i {
   color: var(--green-light);
 }
@@ -92,6 +93,39 @@ background: rgb(255 255 255 / 12%);
 
 .navbar-brand h3 span:hover {
   transform: translateY(-3px);
+}
+
+/* quem entrou: o nome e a pílula do Sign out */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navbar-user p {
+  max-width: 180px;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-user button {
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 999px;
+  background: none;
+  color: var(--white);
+  font: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.navbar-user button:hover {
+  background: var(--white);
+  color: var(--text);
 }
 
 /* o nome nunca quebra em duas linhas */
@@ -128,6 +162,25 @@ background: rgb(255 255 255 / 12%);
   }
 }
 
+/* celular: o nome em cima e a pílula embaixo */
+@media (max-width: 640px) {
+  .navbar-user {
+    display: grid;
+    gap: 4px;
+    justify-items: end;
+  }
+
+  .navbar-user p {
+    max-width: 110px;
+    font-size: 14px;
+  }
+
+  .navbar-user button {
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 480px) {
   .navbar-links {
     justify-content: space-between;
@@ -139,10 +192,4 @@ background: rgb(255 255 255 / 12%);
   }
 }
 
-/* celulares bem pequenos */
-@media (max-width: 360px) {
-  .navbar-brand h3 {
-    font-size: 22px;
-    letter-spacing: 1px;
-  }
-}
+/* celulares bem

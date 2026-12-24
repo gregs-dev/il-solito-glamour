@@ -81,9 +81,14 @@ function App() {
     navigate("/#theusual");
   }
 
+  function signOut() {
+    setUser("");
+    navigate("/#menu");
+  }
+
   return (
     <>
-      <Navbar user={user} />
+      <Navbar user={user} onSignOut={signOut} />
       <Routes>
         <Route
           path="/"

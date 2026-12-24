@@ -5,9 +5,10 @@ import { Link } from "react-router";
 
 type NavbarProps = {
   user: string;
+  onSignOut: () => void;
 };
 
-export function Navbar({ user }: NavbarProps) {
+export function Navbar({ user, onSignOut }: NavbarProps) {
   return (
     <header className="navbar">
       <div className="navbar-brand">
@@ -36,7 +37,12 @@ export function Navbar({ user }: NavbarProps) {
             Sign in
           </Link>
         ) : (
-          <p>Ciao, {user}!</p>
+          <div className="navbar-user">
+            <p>Ciao, {user}!</p>
+            <button type="button" onClick={onSignOut}>
+              Sign out
+            </button>
+          </div>
         )}
       </div>
     </header>
