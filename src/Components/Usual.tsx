@@ -2,6 +2,7 @@ import logo from "../assets/Logo.png";
 import { menu } from "../menu";
 import { countOrders, findUsual } from "../usual";
 import "./Usual.css";
+import { Link } from "react-router";
 
 type UsualProps = {
   cart: string[];
@@ -28,43 +29,56 @@ export function Usual({ cart, onEdit, pastOrder, onOrder, user }: UsualProps) {
 
       <div className="usual-shadow">
         <div className="usual-ticket">
-          <header className="ticket-head">
-            <img src={logo} alt="" />
-            <h3>Good to see you again, {user}</h3>
-          </header>
+          {user === "" ? (
+            <div className="ticket-guest">
+              <img src={logo} alt="" />
+              <h3>What is your usual?</h3>
+              <p>Sign in and we will remember the dish you order most.</p>
+              <Link to="/sign-in" className="cta">
+                Sign in
+              </Link>
+            </div>
+          ) : (
+            <>
+              <header className="ticket-head">
+                <img src={logo} alt="" />
+                <h3>Good to see you again, {user}</h3>
+              </header>
 
-          <div className="ticket-item">
-            <p className="ticket-dish">{usual}</p>
-            <p className="ticket-price">R$ {dish?.price}</p>
-            <p className="ticket-note">{dish?.description}</p>
-          </div>
+              <div className="ticket-item">
+                <p className="ticket-dish">{usual}</p>
+                <p className="ticket-price">R$ {dish?.price}</p>
+                <p className="ticket-note">{dish?.description}</p>
+              </div>
 
-          <dl className="ticket-info">
-            <dt>Times ordered</dt>
-            <dd>{times}</dd>
-            <dt>Total</dt>
-            <dd>R$ {dish?.price}</dd>
-          </dl>
+              <dl className="ticket-info">
+                <dt>Times ordered</dt>
+                <dd>{times}</dd>
+                <dt>Total</dt>
+                <dd>R$ {dish?.price}</dd>
+              </dl>
 
-          <div className="ticket-actions">
-            <button
-              type="button"
-              className="ticket-edit"
-              onClick={() => onEdit(usual)}
-            >
-              {cart.includes(usual) ? "Remove" : "Add"}
-            </button>
-            <button
-              type="button"
-              className="cta"
-              onClick={() => onOrder(usual)}
-            >
-              Order the usual
-            </button>
-          </div>
-          <p className="ticket-hint">
-            You review everything before it is sent.
-          </p>
+              <div className="ticket-actions">
+                <button
+                  type="button"
+                  className="ticket-edit"
+                  onClick={() => onEdit(usual)}
+                >
+                  {cart.includes(usual) ? "Remove" : "Add"}
+                </button>
+                <button
+                  type="button"
+                  className="cta"
+                  onClick={() => onOrder(usual)}
+                >
+                  Order the usual
+                </button>
+              </div>
+              <p className="ticket-hint">
+                You review everything before it is sent.
+              </p>
+            </>
+          )}
         </div>
       </div>
     </section>

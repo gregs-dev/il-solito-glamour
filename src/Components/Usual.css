@@ -166,3 +166,26 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* a comanda de quem ainda não entrou */
+.ticket-guest {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+}
+
+.ticket-guest img {
+  width: 96px;
+}
+
+.ticket-guest h3 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.ticket-guest p {
+  max-width: 300px;
+  font-size: 18px;
+  line-height: 1.45;
+}
