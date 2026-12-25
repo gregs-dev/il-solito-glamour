@@ -1,16 +1,18 @@
 import { Link } from "react-router";
 import { getOrder } from "../order";
 import { useEffect, useState } from "react";
+import type { MenuItem } from "../menu";
 import "./Order.css";
 
 type OrderProps = {
   cart: string[];
   onSend: () => void;
   user: string;
+  menu: MenuItem[];
 };
 
-export function Order({ cart, onSend, user }: OrderProps) {
-  const { count, items, total } = getOrder(cart);
+export function Order({ cart, onSend, user, menu }: OrderProps) {
+  const { count, items, total } = getOrder(cart, menu);
   const [typed, setTyped] = useState(0);
   const [sent, setSent] = useState(false);
 
@@ -52,6 +54,17 @@ export function Order({ cart, onSend, user }: OrderProps) {
           <Link to="/" className="order-back">
             Back to the menu
           </Link>
+        </div>
+      </main>
+    );
+  }
+
+  if (menu.length === 0) {
+    return (
+      <main className="order">
+        <div className="order-ticket">
+          <h1>One moment</h1>
+          <p className="order-message">We are getting the menu.</p>
         </div>
       </main>
     );

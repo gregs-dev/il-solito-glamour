@@ -112,6 +112,7 @@ function App() {
                 onEdit={editUsual}
                 onOrder={orderUsual}
                 user={user}
+                menu={menu}
               />
               <Menu menu={menu} onAdd={addToCart} />
               <Footer />
@@ -121,13 +122,16 @@ function App() {
                 onRemove={removeFromCart}
                 onDelete={deleteFromCart}
                 onClear={clearCart}
+                menu={menu}
               />
             </>
           }
         />
         <Route
           path="/order"
-          element={<Order cart={cart} onSend={sendOrder} user={user} />}
+          element={
+            <Order cart={cart} onSend={sendOrder} user={user} menu={menu} />
+          }
         />
         <Route path="/our-story" element={<Story />} />
 

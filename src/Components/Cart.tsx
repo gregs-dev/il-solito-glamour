@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { getOrder } from "../order";
+import type { MenuItem } from "../menu";
 import "./Cart.css";
 
 type CartProps = {
@@ -8,9 +9,17 @@ type CartProps = {
   onRemove: (name: string) => void;
   onDelete: (name: string) => void;
   onClear: () => void;
+  menu: MenuItem[];
 };
-export function Cart({ cart, onAdd, onRemove, onDelete, onClear }: CartProps) {
-  const { count, items, total } = getOrder(cart);
+export function Cart({
+  cart,
+  onAdd,
+  onRemove,
+  onDelete,
+  onClear,
+  menu,
+}: CartProps) {
+  const { count, items, total } = getOrder(cart, menu);
 
   return (
     <aside

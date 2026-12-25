@@ -1,5 +1,5 @@
 import logo from "../assets/Logo.png";
-import { menu } from "../menu";
+import { type MenuItem } from "../menu";
 import { countOrders, findUsual } from "../usual";
 import "./Usual.css";
 import { Link } from "react-router";
@@ -10,9 +10,17 @@ type UsualProps = {
   onEdit: (name: string) => void;
   onOrder: (name: string) => void;
   user: string;
+  menu: MenuItem[];
 };
 
-export function Usual({ cart, onEdit, pastOrder, onOrder, user }: UsualProps) {
+export function Usual({
+  cart,
+  onEdit,
+  pastOrder,
+  onOrder,
+  user,
+  menu,
+}: UsualProps) {
   const usual = findUsual(pastOrder);
   const times = countOrders(pastOrder)[usual];
   const dish = menu.find((item) => item.name === usual);

@@ -1,7 +1,7 @@
-import { menu } from "./menu";
+import { type MenuItem } from "./menu";
 import { countOrders } from "./usual";
 
-export function getOrder(cart: string[]) {
+export function getOrder(cart: string[], menu: MenuItem[]) {
   const count = countOrders(cart);
   const items = menu.filter((item) => count[item.name]);
 
