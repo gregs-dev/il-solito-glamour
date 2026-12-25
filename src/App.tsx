@@ -63,6 +63,12 @@ function App() {
   }
 
   function sendOrder() {
+    fetch("/api/orders", {
+      method: "post",
+      headers: { "Content-type": "application/json" },
+      body: JSON.stringify({ items: cart }),
+    });
+
     setPastOrder([...pastOrder, ...cart]);
     clearCart();
   }
