@@ -22,6 +22,12 @@ app.get("/menu/:category", (request, response) => {
   const category = menu.filter(
     (item) => item.category === request.params.category,
   );
+
+  if (category.length === 0) {
+    response.status(404).json({ error: "category not found" });
+    return;
+  }
+
   response.json(category);
 });
 
