@@ -12,14 +12,24 @@ import { Order } from "./Components/Order";
 import { SignIn } from "./Components/SignIn";
 import { save, load } from "./storage";
 import { Story } from "./Components/Story";
+import type { MenuItem } from "./menu";
+
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
   const [cart, setCart] = useState<string[]>(() => load("cart", []));
   const [user, setUser] = useState(() => localStorage.getItem("user") ?? "");
+  const [menu, setMenu] = useState<MenuItem[]>([]);
   const [pastOrder, setPastOrder] = useState<string[]>(() =>
     load(`orders-${user}`, []),
   );
+
+  useEffect(() => {
+    fetch("/api/menu")
+      .then((response) => response.json())
+      .then((data) => setMenu(data));
+  }, []);
+
   useEffect(() => {
     save("cart", cart);
     save(`orders-${user}`, pastOrder);
@@ -103,7 +113,7 @@ function App() {
                 onOrder={orderUsual}
                 user={user}
               />
-              <Menu onAdd={addToCart} />
+              <Menu menu={menu} onAdd={addToCart} />
               <Footer />
               <Cart
                 cart={cart}

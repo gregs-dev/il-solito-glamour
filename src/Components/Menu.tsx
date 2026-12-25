@@ -1,13 +1,14 @@
-import { categories, menu } from "../menu";
+import { categories, type MenuItem } from "../menu";
 import "./Menu.css";
 import { useState } from "react";
 
 const filters = ["All", ...categories];
 type MenuProps = {
   onAdd: (name: string) => void;
+  menu: MenuItem[];
 };
 
-export function Menu({ onAdd }: MenuProps) {
+export function Menu({ onAdd, menu }: MenuProps) {
   const [filter, setFilter] = useState("All");
   const visible = categories.filter(
     (category) => filter === "All" || filter === category,
