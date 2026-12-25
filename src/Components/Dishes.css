@@ -36,6 +36,7 @@
 .dish img {
   width: 100%;
   transition: transform 0.6s ease;
+  aspect-ratio: 1;
 }
 
 .dish:first-child img {

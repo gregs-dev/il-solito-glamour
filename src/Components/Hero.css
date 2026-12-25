@@ -32,6 +32,7 @@
   clip-path: circle(43.4% at 49.9% 47.3%);
   transform-origin: 49.9% 47.3%;
   transition: transform 5s ease;
+  aspect-ratio: 1;
 }
 
 .hero-plate:hover {

@@ -11,7 +11,7 @@ import { Route, Routes, useNavigate, useLocation } from "react-router";
 import { Order } from "./Components/Order";
 import { SignIn } from "./Components/SignIn";
 import { save, load } from "./storage";
-
+import { Story } from "./Components/Story";
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -27,7 +27,10 @@ function App() {
   }, [cart, pastOrder, user]);
 
   useEffect(() => {
-    if (location.hash === "") return;
+    if (location.hash === "") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     document.querySelector(location.hash)?.scrollIntoView();
     window.history.replaceState(window.history.state, "", "/");
   }, [location]);
@@ -116,6 +119,8 @@ function App() {
           path="/order"
           element={<Order cart={cart} onSend={sendOrder} user={user} />}
         />
+        <Route path="/our-story" element={<Story />} />
+
         <Route path="/sign-in" element={<SignIn onSignIn={signIn} />} />
       </Routes>
     </>

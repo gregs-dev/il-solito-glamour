@@ -1,4 +1,5 @@
 import "./About.css";
+import { Link } from "react-router";
 import { Noodles } from "./Noodles";
 
 export function About() {
@@ -15,9 +16,9 @@ export function About() {
           We roll our pasta every morning, and it has won the Italian pasta
           championship. Our favorite prize is still seeing you come back.
         </p>
-        <a href="/our-story" className="about-cta">
+        <Link to="/our-story" className="about-cta">
           Read our story
-        </a>
+        </Link>
       </div>
     </section>
   );
