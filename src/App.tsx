@@ -62,15 +62,18 @@ function App() {
     setCart([]);
   }
 
-  function sendOrder() {
-    fetch("/api/orders", {
+  async function sendOrder() {
+    const response = await fetch("/api/orders", {
       method: "post",
       headers: { "Content-type": "application/json" },
       body: JSON.stringify({ items: cart }),
     });
 
+    if (!response.ok) return false;
+
     setPastOrder([...pastOrder, ...cart]);
     clearCart();
+    return true;
   }
 
   function editUsual(name: string) {

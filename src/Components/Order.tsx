@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import type { MenuItem } from "../menu";
 import "./Order.css";
 
-type OrderProps = {
+export type OrderProps = {
   cart: string[];
-  onSend: () => void;
+  onSend: () => Promise<boolean>;
   user: string;
   menu: MenuItem[];
 };
@@ -15,6 +15,7 @@ export function Order({ cart, onSend, user, menu }: OrderProps) {
   const { count, items, total } = getOrder(cart, menu);
   const [typed, setTyped] = useState(0);
   const [sent, setSent] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const lines = items.map((item) => `${count[item.name]}x ${item.name}`);
   const size = lines.join("").length;
@@ -26,9 +27,13 @@ export function Order({ cart, onSend, user, menu }: OrderProps) {
     return () => clearTimeout(timer);
   }, [typed, done]);
 
-  function send() {
-    setSent(true);
-    onSend();
+  async function send() {
+    const ok = await onSend();
+    if (ok) {
+      setSent(true);
+    } else {
+      setFailed(true);
+    }
   }
 
   if (sent) {
@@ -97,6 +102,12 @@ export function Order({ cart, onSend, user, menu }: OrderProps) {
           <span>Total</span>
           <span className={done ? "" : "order-hidden"}>R$ {total}</span>
         </p>
+
+        {failed && (
+          <p className="order-message">
+            We could not send your order. Please try again.
+          </p>
+        )}
 
         {user === "" ? (
           <Link to="/sign-in" className="cta">
