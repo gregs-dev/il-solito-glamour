@@ -73,7 +73,7 @@ function App() {
     setUser(name);
     setPastOrder(load(`orders-${name}`, []));
 
-    navigate("/#theusual");
+    navigate(cart.length > 0 ? "/order" : "/#theusual");
   }
 
   function signOut() {
@@ -114,7 +114,7 @@ function App() {
         />
         <Route
           path="/order"
-          element={<Order cart={cart} onSend={sendOrder} />}
+          element={<Order cart={cart} onSend={sendOrder} user={user} />}
         />
         <Route path="/sign-in" element={<SignIn onSignIn={signIn} />} />
       </Routes>

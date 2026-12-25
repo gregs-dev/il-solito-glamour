@@ -81,7 +81,6 @@
   }
 }
 
-/* o botão espera o pedido terminar de ser escrito */
 .order-ticket .cta:disabled {
   opacity: 0.4;
   pointer-events: none;
@@ -91,9 +90,12 @@
   visibility: hidden;
 }
 
-/* o texto das telas de enviado e de pedido vazio */
 .order-message {
   font-size: 20px;
   line-height: 1.5;
+  text-align: center;
+}
+
+.order-ticket .cta {
   text-align: center;
 }

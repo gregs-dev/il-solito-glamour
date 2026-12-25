@@ -6,9 +6,10 @@ import "./Order.css";
 type OrderProps = {
   cart: string[];
   onSend: () => void;
+  user: string;
 };
 
-export function Order({ cart, onSend }: OrderProps) {
+export function Order({ cart, onSend, user }: OrderProps) {
   const { count, items, total } = getOrder(cart);
   const [typed, setTyped] = useState(0);
   const [sent, setSent] = useState(false);
@@ -84,14 +85,20 @@ export function Order({ cart, onSend }: OrderProps) {
           <span className={done ? "" : "order-hidden"}>R$ {total}</span>
         </p>
 
-        <button
-          type="button"
-          className="cta"
-          disabled={!done}
-          onClick={() => send()}
-        >
-          Send to the kitchen
-        </button>
+        {user === "" ? (
+          <Link to="/sign-in" className="cta">
+            Sign in to send
+          </Link>
+        ) : (
+          <button
+            type="button"
+            className="cta"
+            disabled={!done}
+            onClick={() => send()}
+          >
+            Send to the kitchen
+          </button>
+        )}
         <Link to="/" className="order-back">
           Back to the menu
         </Link>
