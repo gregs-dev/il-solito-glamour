@@ -2,6 +2,7 @@ import express from "express";
 import { menu } from "./menu.ts";
 import { database } from "./database.ts";
 import { checkPassword, hashPassword } from "./password.ts";
+import { startSession } from "./session.ts";
 
 const app = express();
 app.use(express.json());
@@ -103,7 +104,7 @@ app.post("/users", (request, response) => {
   const result = database
     .prepare("INSERT INTO users (name, password) VALUES (?, ?)")
     .run(name, hashPassword(password));
-
+  startSession(response, Number(result.lastInsertRowid));
   response.status(201).json({ id: result.lastInsertRowid, name });
 });
 
@@ -121,7 +122,7 @@ app.post("/sign-in", (request, response) => {
     response.status(401).json({ error: "Wrong name or password" });
     return;
   }
-
+  startSession(response, Number(user.id));
   response.json({ id: user.id, name: user.name });
 });
 
