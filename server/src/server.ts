@@ -1,6 +1,7 @@
 import express from "express";
 import { menu } from "./menu.ts";
 import { database } from "./database.ts";
+import { hashPassword } from "./password.ts";
 
 const app = express();
 app.use(express.json());
@@ -69,6 +70,28 @@ app.get("/orders/:id", (request, response) => {
     return;
   }
   response.json(order);
+});
+
+app.post("/users", (request, response) => {
+  const { name, password } = request.body;
+
+  if (!name || !password) {
+    response.status(400).json({ error: "Name and password are required" });
+    return;
+  }
+  const taken = database
+    .prepare("SELECT * FROM users WHERE name = ?")
+    .get(name);
+
+  if (taken) {
+    response.status(409).json({ error: "This name is already taken" });
+    return;
+  }
+  const result = database
+    .prepare("INSERT INTO users (name, password) VALUES (?, ?)")
+    .run(name, hashPassword(password));
+
+  response.status(201).json({ id: result.lastInsertRowid, name });
 });
 
 app.listen(3000, () => {
