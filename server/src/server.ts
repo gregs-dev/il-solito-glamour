@@ -1,7 +1,7 @@
 import express from "express";
 import { menu } from "./menu.ts";
 import { database } from "./database.ts";
-import { hashPassword } from "./password.ts";
+import { checkPassword, hashPassword } from "./password.ts";
 
 const app = express();
 app.use(express.json());
@@ -79,6 +79,19 @@ app.post("/users", (request, response) => {
     response.status(400).json({ error: "Name and password are required" });
     return;
   }
+
+  if (name.length < 5) {
+    response.status(400).json({ error: "Name needs at least 5 characters" });
+    return;
+  }
+
+  if (password.length < 8) {
+    response
+      .status(400)
+      .json({ error: "Password needs at least 8 characters" });
+    return;
+  }
+
   const taken = database
     .prepare("SELECT * FROM users WHERE name = ?")
     .get(name);
@@ -92,6 +105,24 @@ app.post("/users", (request, response) => {
     .run(name, hashPassword(password));
 
   response.status(201).json({ id: result.lastInsertRowid, name });
+});
+
+app.post("/sign-in", (request, response) => {
+  const { name, password } = request.body;
+
+  if (!name || !password) {
+    response.status(400).json({ error: "Name and password are required" });
+    return;
+  }
+
+  const user = database.prepare("SELECT * FROM users WHERE name = ?").get(name);
+
+  if (!user || !checkPassword(password, String(user.password))) {
+    response.status(401).json({ error: "Wrong name or password" });
+    return;
+  }
+
+  response.json({ id: user.id, name: user.name });
 });
 
 app.listen(3000, () => {
