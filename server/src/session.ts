@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { Response } from "express";
+import type { Request, Response } from "express";
 import { database } from "./database.ts";
 const week = 1000 * 60 * 60 * 24 * 7;
 
@@ -15,4 +15,14 @@ export function startSession(response: Response, userId: number) {
     sameSite: "lax",
     maxAge: week,
   });
+}
+
+export function findSession(request: Request) {
+  const token = request.cookies.session;
+
+  if (!token) return undefined;
+
+  return database
+    .prepare("SELECT * FROM sessions WHERE token = ?")
+    .get(String(token));
 }

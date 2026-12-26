@@ -2,10 +2,12 @@ import express from "express";
 import { menu } from "./menu.ts";
 import { database } from "./database.ts";
 import { checkPassword, hashPassword } from "./password.ts";
-import { startSession } from "./session.ts";
+import { findSession, startSession } from "./session.ts";
+import cookieParser from "cookie-parser";
 
 const app = express();
 app.use(express.json());
+app.use(cookieParser());
 
 app.get("/", (request, response) => {
   response.send("The kitchen is open");
@@ -36,6 +38,12 @@ app.get("/menu/:category", (request, response) => {
 });
 
 app.post("/orders", (request, response) => {
+  const session = findSession(request);
+
+  if (!session) {
+    response.status(401).json({ error: "Sign in to send your order" });
+    return;
+  }
   const items: string[] = request.body.items;
   let total = 0;
 
