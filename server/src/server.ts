@@ -1,5 +1,6 @@
 import express from "express";
 import { menu } from "./menu.ts";
+import { database } from "./database.ts";
 
 const app = express();
 app.use(express.json());
@@ -7,14 +8,6 @@ app.use(express.json());
 app.get("/", (request, response) => {
   response.send("The kitchen is open");
 });
-
-type Order = {
-  id: number;
-  items: string[];
-  total: number;
-};
-
-const orders: Order[] = [];
 
 app.get("/hours", (request, response) => {
   response.json({ opens: "18:00", closes: "22:30" });
@@ -55,12 +48,14 @@ app.post("/orders", (request, response) => {
     total += dish.price;
   }
 
-  const order = { id: orders.length + 1, items, total };
-  orders.push(order);
-  response.status(201).json(order);
+  const result = database
+    .prepare("INSERT INTO orders (items,total) VALUES(?,?)")
+    .run(JSON.stringify(items), total);
+  response.status(201).json({ id: result.lastInsertRowid, items, total });
 });
 
 app.get("/orders", (request, response) => {
+  const orders = database.prepare("SELECT * FROM orders").all();
   response.json(orders);
 });
 
