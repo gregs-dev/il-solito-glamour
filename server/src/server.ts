@@ -59,6 +59,18 @@ app.get("/orders", (request, response) => {
   response.json(orders);
 });
 
+app.get("/orders/:id", (request, response) => {
+  const order = database
+    .prepare("SELECT * FROM orders WHERE id =? ")
+    .get(request.params.id);
+
+  if (!order) {
+    response.status(404).json({ error: "Order not found" });
+    return;
+  }
+  response.json(order);
+});
+
 app.listen(3000, () => {
   console.log("Server running at http://localhost:3000");
 });
