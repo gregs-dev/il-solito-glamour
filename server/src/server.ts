@@ -59,20 +59,34 @@ app.post("/orders", (request, response) => {
   }
 
   const result = database
-    .prepare("INSERT INTO orders (items,total) VALUES(?,?)")
-    .run(JSON.stringify(items), total);
+    .prepare("INSERT INTO orders (user_id,items,total) VALUES(?,?,?)")
+    .run(session.user_id, JSON.stringify(items), total);
   response.status(201).json({ id: result.lastInsertRowid, items, total });
 });
 
 app.get("/orders", (request, response) => {
-  const orders = database.prepare("SELECT * FROM orders").all();
+  const session = findSession(request);
+  if (!session) {
+    response.status(401).json({ error: "Sign in to see your orders" });
+    return;
+  }
+  const orders = database
+    .prepare("SELECT * FROM orders WHERE user_id = ?")
+    .all(session.user_id);
   response.json(orders);
 });
 
 app.get("/orders/:id", (request, response) => {
+  const session = findSession(request);
+
+  if (!session) {
+    response.status(401).json({ error: "Sign in to see your orders" });
+    return;
+  }
+
   const order = database
-    .prepare("SELECT * FROM orders WHERE id =? ")
-    .get(request.params.id);
+    .prepare("SELECT * FROM orders WHERE id =? and user_id = ? ")
+    .get(request.params.id, session.user_id);
 
   if (!order) {
     response.status(404).json({ error: "Order not found" });

@@ -4,6 +4,7 @@ export const database = new DatabaseSync("restaurant.db");
 
 database.exec(`CREATE TABLE IF NOT EXISTS orders (
   id INTEGER PRIMARY KEY,
+  user_id INTEGER NOT NULL,
   items TEXT NOT NULL,
   total INTEGER NOT NULL)`);
 
