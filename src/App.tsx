@@ -98,7 +98,8 @@ function App() {
     navigate(cart.length > 0 ? "/order" : "/#theusual");
   }
 
-  function signOut() {
+  async function signOut() {
+    await fetch("/api/sign-out", { method: "POST" });
     setUser("");
     setPastOrder([]);
     navigate("/#theusual");

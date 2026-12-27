@@ -148,6 +148,15 @@ app.post("/sign-in", (request, response) => {
   response.json({ id: user.id, name: user.name });
 });
 
+app.post("/sign-out", (request, response) => {
+  database
+    .prepare("DELETE FROM sessions WHERE token = ?")
+    .run(String(request.cookies.session));
+
+  response.clearCookie("session");
+  response.json({ ok: true });
+});
+
 app.listen(3000, () => {
   console.log("Server running at http://localhost:3000");
 });
