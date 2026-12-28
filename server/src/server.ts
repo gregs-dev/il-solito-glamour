@@ -70,9 +70,14 @@ app.get("/orders", (request, response) => {
     response.status(401).json({ error: "Sign in to see your orders" });
     return;
   }
-  const orders = database
+  const rows = database
     .prepare("SELECT * FROM orders WHERE user_id = ?")
     .all(session.user_id);
+
+  const orders = rows.map((row) => ({
+    ...row,
+    items: JSON.parse(String(row.items)),
+  }));
   response.json(orders);
 });
 

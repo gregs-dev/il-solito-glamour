@@ -33,13 +33,12 @@ function App() {
       .then((response) => response.json())
       .then((data) => {
         setUser(data.name);
-        setPastOrder(load(`orders-${data.name}`, []));
+        loadOrders();
       });
   }, []);
   useEffect(() => {
     save("cart", cart);
-    save(`orders-${user}`, pastOrder);
-  }, [cart, pastOrder, user]);
+  }, [cart]);
 
   useEffect(() => {
     if (location.hash === "") {
@@ -49,6 +48,14 @@ function App() {
     document.querySelector(location.hash)?.scrollIntoView();
     window.history.replaceState(window.history.state, "", "/");
   }, [location]);
+
+  async function loadOrders() {
+    const response = await fetch("/api/orders");
+    if (!response.ok) return;
+
+    const orders: { items: string[] }[] = await response.json();
+    setPastOrder(orders.flatMap((order) => order.items));
+  }
 
   function addToCart(name: string) {
     setCart([...cart, name]);
@@ -98,7 +105,7 @@ function App() {
 
   function signIn(name: string) {
     setUser(name);
-    setPastOrder(load(`orders-${name}`, []));
+    loadOrders();
 
     navigate(cart.length > 0 ? "/order" : "/#theusual");
   }
