@@ -18,11 +18,9 @@ function App() {
   const navigate = useNavigate();
   const location = useLocation();
   const [cart, setCart] = useState<string[]>(() => load("cart", []));
-  const [user, setUser] = useState(() => localStorage.getItem("user") ?? "");
+  const [user, setUser] = useState("");
   const [menu, setMenu] = useState<MenuItem[]>([]);
-  const [pastOrder, setPastOrder] = useState<string[]>(() =>
-    load(`orders-${user}`, []),
-  );
+  const [pastOrder, setPastOrder] = useState<string[]>([]);
 
   useEffect(() => {
     fetch("/api/menu")
@@ -31,9 +29,16 @@ function App() {
   }, []);
 
   useEffect(() => {
+    fetch("/api/me")
+      .then((response) => response.json())
+      .then((data) => {
+        setUser(data.name);
+        setPastOrder(load(`orders-${data.name}`, []));
+      });
+  }, []);
+  useEffect(() => {
     save("cart", cart);
     save(`orders-${user}`, pastOrder);
-    localStorage.setItem("user", user);
   }, [cart, pastOrder, user]);
 
   useEffect(() => {

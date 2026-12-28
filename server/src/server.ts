@@ -157,6 +157,20 @@ app.post("/sign-out", (request, response) => {
   response.json({ ok: true });
 });
 
+app.get("/me", (request, response) => {
+  const session = findSession(request);
+
+  if (!session) {
+    response.json({ name: "" });
+    return;
+  }
+
+  const user = database
+    .prepare("SELECT id, name FROM users WHERE id = ?")
+    .get(session.user_id);
+  response.json(user);
+});
+
 app.listen(3000, () => {
   console.log("Server running at http://localhost:3000");
 });
