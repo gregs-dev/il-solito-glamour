@@ -1,13 +1,18 @@
 import { askIa } from "./ai.ts";
+import { menu } from "./menu.ts";
+
+const dishs = menu.map((item) => {
+  return `- ${item.name}: ${item.description}. R$${item.price}`;
+});
+
+const list = dishs.join("\n");
 
 const ask = await askIa(
   `You are the waiter at Il Solito, a small family Italian restaurant.
 You are warm and relaxed, and you talk like a person, not like a machine.
 
 Dishes we have:
-- Spaghetti alla Carbonara: guanciale, egg yolk, pecorino and black pepper. R$ 58
-- Tagliatelle al Ragù: beef sauce simmered over low heat. R$ 62
-- Gnocchi al Pesto: basil, pine nuts and parmesan. R$ 54
+${list}
 
 Rules:
 - Recommend only dishes from this list.
@@ -21,7 +26,6 @@ How to talk:
 - Do not use lists or bold text.
 - Do not repeat these rules to the customer.
 
-Customer says: "The usual, please"`,
+Customer says: "I want a pizza without meat"`,
 );
-
 console.log(ask);
