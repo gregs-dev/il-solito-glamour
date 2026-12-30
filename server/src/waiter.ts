@@ -1,6 +1,11 @@
 import { askIa } from "./ai.ts";
 import { menu } from "./menu.ts";
 
+type WaiterAnswer = {
+  answer: string;
+  dishes: string[];
+};
+
 const dishes = menu.map((item) => {
   return `- ${item.name}: ${item.description}. R$ ${item.price}`;
 });
@@ -42,5 +47,11 @@ Example:
 Customer says: "${message}"`,
   );
 
-  return JSON.parse(answer);
+  const data = JSON.parse(answer) as WaiterAnswer;
+
+  const realDishes = data.dishes.filter((name) =>
+    menu.some((item) => item.name === name),
+  );
+
+  return { answer: data.answer, dishes: realDishes };
 }
