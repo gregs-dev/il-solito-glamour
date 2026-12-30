@@ -193,8 +193,18 @@ app.post("/waiter", async (request, response) => {
     return;
   }
 
+  const rows = database
+    .prepare("SELECT * FROM orders WHERE user_id = ?")
+    .all(session.user_id);
+
+  const orders = rows.map((row) => ({
+    ...row,
+    items: JSON.parse(String(row.items)),
+  }));
+  const pastDishes = orders.flatMap((order) => order.items);
+
   try {
-    const responseUser = await askWaiter(message);
+    const responseUser = await askWaiter(message, pastDishes);
 
     response.json(responseUser);
   } catch {
