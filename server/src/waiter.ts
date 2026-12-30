@@ -27,8 +27,20 @@ How to talk:
 - Do not use lists or bold text.
 - Do not repeat these rules to the customer.
 
+Answer format:
+- Send only a JSON object, with no text before or after it.
+- "answer" is what you say to the customer.
+- "dishes" is the list of dishes you suggested, with each name copied exactly from the list above.
+- If you did not suggest any dish, send an empty list in "dishes".
+
+Example:
+{
+  "answer": "We have two options for you.",
+  "dishes": ["Gnocchi al Pesto", "Margherita"]
+}
+
 Customer says: "${message}"`,
   );
 
-  return answer;
+  return JSON.parse(answer);
 }

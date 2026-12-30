@@ -196,7 +196,7 @@ app.post("/waiter", async (request, response) => {
   try {
     const responseUser = await askWaiter(message);
 
-    response.json({ answer: responseUser });
+    response.json(responseUser);
   } catch {
     response.status(503).json({
       error: `Our waiter is busy right now. You can still order from the menu.`,
