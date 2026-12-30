@@ -1,11 +1,16 @@
 import { useState } from "react";
 import "./Waiter.css";
 
-export function Waiter() {
+export type CartWaiter = {
+  onAdd: (name: string) => void;
+};
+
+export function Waiter({ onAdd }: CartWaiter) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [answer, setAnswer] = useState("");
   const [waiting, setWaiting] = useState(false);
+  const [dishes, setDishes] = useState<string[]>([]);
 
   async function submit() {
     if (waiting) return;
@@ -13,6 +18,7 @@ export function Waiter() {
       setWaiting(true);
       setError("");
       setAnswer("");
+      setDishes([]);
       const response = await fetch("/api/waiter", {
         method: "POST",
         headers: { "Content-type": "application/json" },
@@ -26,6 +32,7 @@ export function Waiter() {
         return;
       }
       setAnswer(data.answer);
+      setDishes(data.dishes);
     } catch {
       setError("We could not reach the waiter. Please try again.");
     } finally {
@@ -63,6 +70,11 @@ export function Waiter() {
 
         {error && <p className="waiter-error">{error}</p>}
         {answer && <p className="waiter-answer">{answer}</p>}
+        {dishes.map((name) => (
+          <button key={name} type="button" onClick={() => onAdd(name)}>
+            Add {name}
+          </button>
+        ))}
       </form>
     </main>
   );
