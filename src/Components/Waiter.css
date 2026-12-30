@@ -1,0 +1,86 @@
+/* fundo verde que ocupa a tela, com o cartão no meio */
+.waiter {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 74px);
+  padding: 48px 20px;
+  background: var(--green);
+}
+
+.waiter-card {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  padding: 48px;
+  background: var(--white);
+}
+
+.waiter-title {
+  margin-bottom: 8px;
+  padding-bottom: 44px;
+  background: url("../assets/Pasta.svg") left bottom / 112px 20px round
+    no-repeat;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.05;
+  text-align: center;
+}
+
+.waiter-label {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.waiter-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--text);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 18px;
+}
+
+.waiter-input:focus {
+  border-color: var(--green);
+  outline: 3px solid var(--green-light);
+}
+
+/* o verde e a bolinha vêm do .cta, no index.css */
+.waiter-send {
+  margin-top: 8px;
+  border: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.waiter-send:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.waiter-error {
+  color: #b3261e;
+  font-size: 18px;
+}
+
+/* a fala do garçom */
+.waiter-answer {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgb(47 191 113 / 14%);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .waiter {
+    min-height: calc(100svh - 104px);
+  }
+
+  .waiter-card {
+    padding: 32px 24px;
+  }
+}
