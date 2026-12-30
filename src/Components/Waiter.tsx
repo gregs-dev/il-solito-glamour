@@ -71,7 +71,12 @@ export function Waiter({ onAdd }: CartWaiter) {
         {error && <p className="waiter-error">{error}</p>}
         {answer && <p className="waiter-answer">{answer}</p>}
         {dishes.map((name) => (
-          <button key={name} type="button" onClick={() => onAdd(name)}>
+          <button
+            key={name}
+            type="button"
+            className="waiter-dish"
+            onClick={() => onAdd(name)}
+          >
             Add {name}
           </button>
         ))}
