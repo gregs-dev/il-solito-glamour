@@ -18,6 +18,10 @@ export const links: NavLink[] = [
     href: "/#theusual",
   },
   {
+    label: "Waiter",
+    href: "/waiter",
+  },
+  {
     label: "Contact",
     href: "/#contact",
   },
