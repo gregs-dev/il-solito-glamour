@@ -4,6 +4,7 @@ import { database } from "./database.ts";
 import { checkPassword, hashPassword } from "./password.ts";
 import { findSession, startSession } from "./session.ts";
 import cookieParser from "cookie-parser";
+import { askWaiter } from "./waiter.ts";
 
 const app = express();
 app.use(express.json());
@@ -174,6 +175,33 @@ app.get("/me", (request, response) => {
     .prepare("SELECT id, name FROM users WHERE id = ?")
     .get(session.user_id);
   response.json(user);
+});
+
+app.post("/waiter", async (request, response) => {
+  const session = findSession(request);
+
+  if (!session) {
+    response.status(401).json({ error: "Sign in to see answer from AI" });
+    return;
+  }
+  const { message } = request.body;
+
+  if (!message || message.length > 300) {
+    response
+      .status(400)
+      .json({ error: "Write a message with up to 300 characters" });
+    return;
+  }
+
+  try {
+    const responseUser = await askWaiter(message);
+
+    response.json({ answer: responseUser });
+  } catch {
+    response.status(503).json({
+      error: `Our waiter is busy right now. You can still order from the menu.`,
+    });
+  }
 });
 
 app.listen(3000, () => {
