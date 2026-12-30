@@ -13,6 +13,7 @@ export async function askIa(input: string) {
       "x-goog-api-key": process.env.GEMINI_API_KEY ?? "",
     },
     body: JSON.stringify({ model: "gemini-3.5-flash-lite", input }),
+    signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) {
     throw new Error(`Gemini answered ${response.status}`);
