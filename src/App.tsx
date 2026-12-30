@@ -12,6 +12,7 @@ import { Order } from "./Components/Order";
 import { SignIn } from "./Components/SignIn";
 import { save, load } from "./storage";
 import { Story } from "./Components/Story";
+import { Waiter } from "./Components/Waiter";
 import type { MenuItem } from "./menu";
 
 function App() {
@@ -155,6 +156,7 @@ function App() {
             <Order cart={cart} onSend={sendOrder} user={user} menu={menu} />
           }
         />
+        <Route path="/waiter" element={<Waiter />} />
         <Route path="/our-story" element={<Story />} />
 
         <Route path="/sign-in" element={<SignIn onSignIn={signIn} />} />
