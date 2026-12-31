@@ -156,7 +156,10 @@ function App() {
             <Order cart={cart} onSend={sendOrder} user={user} menu={menu} />
           }
         />
-        <Route path="/waiter" element={<Waiter onAdd={addToCart} />} />
+        <Route
+          path="/waiter"
+          element={<Waiter onAdd={addToCart} cart={cart} />}
+        />
         <Route path="/our-story" element={<Story />} />
 
         <Route path="/sign-in" element={<SignIn onSignIn={signIn} />} />

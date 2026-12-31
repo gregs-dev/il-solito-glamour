@@ -3,9 +3,10 @@ import "./Waiter.css";
 
 export type CartWaiter = {
   onAdd: (name: string) => void;
+  cart: string[];
 };
 
-export function Waiter({ onAdd }: CartWaiter) {
+export function Waiter({ onAdd, cart }: CartWaiter) {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [answer, setAnswer] = useState("");
@@ -77,7 +78,7 @@ export function Waiter({ onAdd }: CartWaiter) {
             className="waiter-dish"
             onClick={() => onAdd(name)}
           >
-            Add {name}
+            {cart.includes(name) ? `${name} is in your cart` : `Add ${name}`}
           </button>
         ))}
       </form>
