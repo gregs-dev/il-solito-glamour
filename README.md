@@ -4,6 +4,8 @@ An ordering app for a small Italian restaurant, with an AI waiter that remembers
 
 In Italy, _il solito_ is what you tell the waiter when you want the usual. That is the idea behind the project: the more you order, the better the restaurant knows you.
 
+**Live:** https://il-solito-glamour.vercel.app (the first visit can take a minute, while the free server wakes up)
+
 ![Home page](docs/home.jpg)
 
 ## What it does
@@ -98,6 +100,6 @@ This was my study project for TypeScript, React, back end and AI. The biggest le
 
 ## Next steps
 
-- Publish it online
+- Keep accounts and orders in a permanent database
 - Measure how often the waiter gets it right, and how much each answer costs
 - Add a sommelier that uses embeddings to pair wine and food
