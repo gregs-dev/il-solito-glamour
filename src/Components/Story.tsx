@@ -1,4 +1,8 @@
+import { useRef } from "react";
 import { Link } from "react-router";
+import { canMove, gsap, SplitText, useGSAP } from "../motion";
+import { FloatingFood } from "./FloatingFood";
+import { Title } from "./Title";
 import "./Story.css";
 import tomatoes from "../assets/Tomatoes.svg";
 import pizza from "../assets/Pizza.svg";
@@ -75,17 +79,84 @@ const chapters = [
 ];
 
 export function Story() {
+  const ref = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia(ref).add(canMove, () => {
+        const split = SplitText.create(".chapter-text p", {
+          type: "words",
+          tag: "span",
+          aria: "none",
+        });
+
+        // a barra enche conforme a história avança
+        gsap.from(".story-progress", {
+          scaleX: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.3,
+          },
+        });
+
+        gsap.utils.toArray<HTMLElement>(".chapter").forEach((chapter, index) => {
+          const side = index % 2 === 0 ? -1 : 1;
+          const text = chapter.querySelector(".chapter-text")!;
+
+          // o texto acende palavra por palavra
+          gsap.from(
+            split.words.filter((word) => text.contains(word)),
+            {
+              opacity: 0.2,
+              ease: "none",
+              stagger: 0.1,
+              scrollTrigger: {
+                trigger: text,
+                start: "top 85%",
+                end: "clamp(bottom 55%)",
+                scrub: 0.4,
+              },
+            },
+          );
+
+          // o desenho entra pelo lado, girando
+          gsap.from(chapter.querySelector(".chapter-art"), {
+            x: 160 * side,
+            rotation: 40 * side,
+            scale: 0.6,
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: chapter,
+              start: "top 85%",
+              end: "clamp(top 25%)",
+              scrub: 0.6,
+            },
+          });
+        });
+
+        return () => split.revert();
+      });
+    },
+    { scope: ref },
+  );
+
   return (
-    <main>
+    <main ref={ref} className="story">
+      <div className="story-progress" aria-hidden="true" />
       <header className="story-intro">
-        <h1>It started in 1990, in one small room</h1>
+        <FloatingFood />
+        <Title as="h1" text="It started in 1990, in one small room" />
       </header>
       {chapters.map((chapter) => (
         <section
           key={chapter.title}
           className={`chapter chapter-${chapter.color}`}
         >
-          <h2>{chapter.title}</h2>
+          <Title text={chapter.title} />
 
           <div className="chapter-text">
             {chapter.text.map((paragraph) => (

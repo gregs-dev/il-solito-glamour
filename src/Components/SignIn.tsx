@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { FloatingFood } from "./FloatingFood";
+import { Title } from "./Title";
 import "./SignIn.css";
 
 type SignInProps = {
@@ -28,6 +30,7 @@ export function SignIn({ onSignIn }: SignInProps) {
 
   return (
     <main className="signin">
+      <FloatingFood />
       <form
         className="signin-card"
         onSubmit={(event) => {
@@ -35,7 +38,12 @@ export function SignIn({ onSignIn }: SignInProps) {
           submit();
         }}
       >
-        <h1>{creating ? "Create your account" : "Welcome back"}</h1>{" "}
+        {/* a key nova refaz o título, e as letras entram de novo */}
+        <Title
+          key={String(creating)}
+          as="h1"
+          text={creating ? "Create your account" : "Welcome back"}
+        />
         <label htmlFor="name">What should we call you?</label>
         <input
           id="name"

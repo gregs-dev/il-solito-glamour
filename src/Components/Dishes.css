@@ -1,11 +1,11 @@
 .dishes {
-  padding: 120px 64px 140px;
+  padding: var(--section) var(--side);
   background: var(--white);
 }
 
 .dishes h2 {
   width: fit-content;
-  margin: 0 auto 150px;
+  margin: 0 auto calc(var(--space) * 6);
   padding: 16px 36px;
   border-radius: 999px;
   background: var(--text);
@@ -16,11 +16,11 @@
 .dishes-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px;
+  gap: calc(var(--space) * 2);
 }
 
 .dish {
-  padding: 0 24px 36px;
+  padding: 0 var(--space) calc(var(--space) * 1.5);
   background: var(--red);
   box-shadow: 0 10px 24px rgb(20 39 28 / 18%);
   text-align: center;
@@ -48,7 +48,7 @@
 }
 
 .dish h3 {
-  margin: 28px 0 8px;
+  margin: var(--space) 0 8px;
   font-size: 30px;
 }
 
@@ -60,25 +60,17 @@
 
 /* tablet e celular: dois pratos por linha */
 @media (max-width: 960px) {
-  .dishes {
-    padding: 96px 40px 110px;
-  }
-
   .dishes-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 130px 32px;
+    gap: calc(var(--space) * 5.5) calc(var(--space) * 1.5);
   }
 }
 
 @media (max-width: 640px) {
-  .dishes {
-    padding: 72px 20px 80px;
-  }
-
   .dishes h2 {
     margin-bottom: 96px;
     padding: 14px 24px;
-    font-size: clamp(20px, 6.4vw, 28px);
+    font-size: clamp(18px, 5.8vw, 28px);
     text-align: center;
   }
 

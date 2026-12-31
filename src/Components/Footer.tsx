@@ -1,11 +1,20 @@
 import { links } from "../links";
+import { Link } from "react-router";
+import { useVisible } from "../useVisible";
+import { Title } from "./Title";
 import "./Footer.css";
 
 export function Footer() {
+  const { ref, visible } = useVisible<HTMLElement>();
+
   return (
-    <footer id="contact" className="footer">
-      <h2>See you at the table</h2>
-      <div className="footer-info">
+    <footer
+      ref={ref}
+      id="contact"
+      className={visible ? "footer visible" : "footer"}
+    >
+      <Title text="See you at the table" />
+      <div className="footer-info reveal">
         <div>
           <h3>Visit us</h3>
           <p>123 Pasta Street, São Paulo</p>
@@ -21,9 +30,9 @@ export function Footer() {
       </div>
       <nav className="footer-links" aria-label="Footer">
         {links.map((link) => (
-          <a key={link.href} href={link.href}>
+          <Link key={link.href} to={link.href}>
             {link.label}
-          </a>
+          </Link>
         ))}
       </nav>
     </footer>

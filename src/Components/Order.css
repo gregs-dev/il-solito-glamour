@@ -1,4 +1,7 @@
 .order {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
   display: grid;
   place-items: center;
   min-height: calc(100svh - 74px);
@@ -7,13 +10,30 @@
 }
 
 .order-ticket {
+  position: relative;
   display: grid;
-  gap: 28px;
+  gap: var(--space);
   width: 100%;
   max-width: 560px;
   padding: 48px;
   background: var(--white);
-  box-shadow: 0 20px 24px rgb(20 39 28 / 28%);
+  filter: drop-shadow(0 20px 24px rgb(20 39 28 / 28%));
+}
+
+/* a borda picotada do papel */
+.order-ticket::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: conic-gradient(
+      from -45deg at 50% 100%,
+      var(--white) 90deg,
+      transparent 0
+    )
+    0 0 / 20px 10px round;
 }
 
 .order-ticket h1 {
@@ -98,4 +118,82 @@
 
 .order-ticket .cta {
   text-align: center;
+}
+
+/* enviando: o botão continua aceso, e as listras correm */
+.order-ticket .order-sending:disabled {
+  opacity: 1;
+  background: repeating-linear-gradient(
+      -45deg,
+      var(--green) 0 14px,
+      var(--green-light) 14px 28px
+    )
+    0 0 / 39.6px 100%;
+  animation: order-stripes 0.8s linear infinite;
+}
+
+@keyframes order-stripes {
+  to {
+    background-position-x: 39.6px;
+  }
+}
+
+/* não deu certo: a comanda balança a cabeça */
+.order-failed {
+  animation: order-shake 0.45s ease;
+}
+
+@keyframes order-shake {
+  20%,
+  60% {
+    translate: -10px 0;
+  }
+  40%,
+  80% {
+    translate: 10px 0;
+  }
+}
+
+/* a cozinha: um trilho de metal com a comanda pendurada */
+.order-kitchen {
+  place-items: start center;
+  padding-top: 0;
+  background: var(--green);
+}
+
+.order-kitchen::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  background: linear-gradient(#f4f6f5, #aeb8b2 45%, #7f8b84);
+  box-shadow: 0 6px 12px rgb(20 39 28 / 35%);
+}
+
+.order-kitchen .order-ticket {
+  padding-top: calc(var(--space) * 4);
+  transform-origin: top center;
+}
+
+.order-stamp {
+  justify-self: center;
+  padding: 8px 24px;
+  border: 5px solid var(--red);
+  border-radius: 12px;
+  color: var(--red);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-ticket .order-sending,
+  .order-failed {
+    animation: none;
+  }
 }

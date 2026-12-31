@@ -1,0 +1,31 @@
+/* as três cores da bandeira, por cima de tudo */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtain-stripe {
+  background: var(--green);
+  transform: scaleY(0);
+}
+
+.curtain-stripe:nth-child(2) {
+  background: var(--white);
+}
+
+.curtain-stripe:nth-child(3) {
+  background: var(--red);
+}
+
+.curtain-logo {
+  position: absolute;
+  inset: 0;
+  width: clamp(110px, 14vw, 180px);
+  margin: auto;
+  transform: scale(0);
+}

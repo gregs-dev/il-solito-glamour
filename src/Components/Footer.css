@@ -1,7 +1,7 @@
 .footer {
   display: grid;
-  gap: 72px;
-  padding: 112px 64px 56px;
+  gap: calc(var(--space) * 3);
+  padding: var(--section) var(--side) calc(var(--space) * 2);
   background: var(--green);
   color: var(--white);
   text-align: center;
@@ -18,8 +18,9 @@
 .footer-info {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px;
+  gap: calc(var(--space) * 2);
   width: 100%;
+  --i: 2;
   max-width: 1120px;
   margin: 0 auto;
   font-size: 18px;
@@ -43,7 +44,7 @@
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding-top: 40px;
+  padding-top: calc(var(--space) * 2);
   border-top: 2px solid rgb(255 255 255 / 40%);
 }
 
@@ -60,25 +61,18 @@
 /* tablet */
 @media (max-width: 960px) {
   .footer {
-    gap: 56px;
-    padding: 80px 40px 48px;
+    gap: calc(var(--space) * 2);
   }
 
   .footer-info {
-    gap: 32px;
+    gap: var(--space);
   }
 }
 
 /* celular: um bloco embaixo do outro */
 @media (max-width: 640px) {
-  .footer {
-    gap: 48px;
-    padding: 88px 20px 40px;
-  }
-
   .footer-info {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
   }
 
   .footer-info h3 {
@@ -88,7 +82,7 @@
   .footer-links {
     justify-content: space-between;
     gap: 8px;
-    padding-top: 28px;
+    padding-top: var(--space);
   }
 
   .footer-links a {

@@ -13,11 +13,15 @@ import { SignIn } from "./Components/SignIn";
 import { save, load } from "./storage";
 import { Story } from "./Components/Story";
 import { Waiter } from "./Components/Waiter";
+import { Curtain } from "./Components/Curtain";
+import { gsap, ScrollTrigger } from "./motion";
 import type { MenuItem } from "./menu";
 
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  // a página na tela: só muda quando a cortina termina de fechar
+  const [shown, setShown] = useState(location);
   const [cart, setCart] = useState<string[]>(() => load("cart", []));
   const [user, setUser] = useState("");
   const [menu, setMenu] = useState<MenuItem[]>([]);
@@ -42,13 +46,26 @@ function App() {
   }, [cart]);
 
   useEffect(() => {
-    if (location.hash === "") {
+    if (shown.hash === "") {
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
-    document.querySelector(location.hash)?.scrollIntoView();
+    document
+      .querySelector(shown.hash)
+      ?.scrollIntoView({ behavior: "instant" });
     window.history.replaceState(window.history.state, "", "/");
-  }, [location]);
+  }, [shown]);
+
+  // quando a altura da página muda, o GSAP mede as posições de novo
+  useEffect(() => {
+    const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh());
+    const observer = new ResizeObserver(() => refresh.restart(true));
+    observer.observe(document.body);
+    return () => {
+      observer.disconnect();
+      refresh.kill();
+    };
+  }, []);
 
   async function loadOrders() {
     const response = await fetch("/api/orders");
@@ -121,7 +138,8 @@ function App() {
   return (
     <>
       <Navbar user={user} onSignOut={signOut} />
-      <Routes>
+      <Curtain location={location} onCovered={setShown} />
+      <Routes location={shown}>
         <Route
           path="/"
           element={

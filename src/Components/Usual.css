@@ -1,9 +1,10 @@
 .usual {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 96px;
+  gap: calc(var(--space) * 4);
   align-items: center;
-  padding: 140px 64px;
+  padding: var(--section) var(--side);
+  overflow: hidden;
   background: var(--red);
 }
 
@@ -127,19 +128,13 @@
 @media (max-width: 960px) {
   .usual {
     grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
-    padding: 96px 40px;
+    gap: calc(var(--space) * 2);
   }
 }
 
 @media (max-width: 640px) {
-  .usual {
-    gap: 40px;
-    padding: 72px 20px;
-  }
-
   .usual-ticket {
-    padding: 28px 24px;
+    padding: var(--space);
   }
 
   .ticket-dish {

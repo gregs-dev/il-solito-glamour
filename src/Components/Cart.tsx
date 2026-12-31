@@ -58,7 +58,8 @@ export function Cart({
           </li>
         ))}
       </ul>
-      <span className="cart-count">{cart.length}</span>
+      {/* a key nova refaz o número, e a animação roda de novo */}
+      <span key={cart.length} className="cart-count">{cart.length}</span>
       <p className="cart-total">
         Total <strong>R$ {total}</strong>
       </p>

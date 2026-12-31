@@ -5,8 +5,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
-  padding: 40px 0;
+  gap: var(--space);
+  padding: calc(var(--space) * 2) 0;
   overflow: hidden;
   background: linear-gradient(90deg,
       var(--green) 33.33%,
@@ -22,12 +22,18 @@
   font-size: clamp(40px, 7.5vw, 150px);
   line-height: 1;
   letter-spacing: -0.02em;
-    perspective: 900px;
+  perspective: 900px;
+}
+
+/* a caixa gira com o scroll (GSAP), e a foto gira com o mouse */
+.hero-dish {
+  justify-self: center;
+  width: var(--plate);
+  transform-origin: 49.9% 47.3%;
 }
 
 .hero-plate {
-  width: var(--plate);
-  justify-self: center;
+  width: 100%;
   max-width: none;
   clip-path: circle(43.4% at 49.9% 47.3%);
   transform-origin: 49.9% 47.3%;
@@ -37,6 +43,10 @@
 
 .hero-plate:hover {
   transform: rotate(360deg);
+}
+
+.hero-letter {
+  display: inline-block;
 }
 
 .hero-left {
@@ -108,7 +118,7 @@
     --plate: min(66vw, 36svh);
     display: block;
     min-height: 0;
-    padding: 0 0 56px;
+    padding: 0 0 calc(var(--space) * 2);
     background: var(--red);
   }
 
@@ -123,7 +133,7 @@
   .hero-right {
     width: 100%;
     margin: 0;
-    padding: 28px 20px;
+    padding: var(--space);
     transform: none;
   }
 
@@ -137,7 +147,7 @@
     text-align: right;
   }
 
-  .hero-plate {
+  .hero-dish {
     position: relative;
     margin: -24px 0 -36px;
   }
@@ -145,7 +155,7 @@
   .hero-subtitle {
     max-width: 380px;
     margin-inline: auto;
-    padding: 0 20px;
+    padding: 0 var(--space);
     font-size: 20px;
   }
 
@@ -155,7 +165,7 @@
     left: auto;
     display: block;
     width: fit-content;
-    margin: 24px auto 0;
+    margin: var(--space) auto 0;
   }
 
   .hero-bubble::before {

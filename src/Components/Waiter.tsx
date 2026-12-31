@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useState } from "react";
+import { Typing } from "./Typing";
 import "./Waiter.css";
 
 export type CartWaiter = {
@@ -13,6 +14,7 @@ export function Waiter({ onAdd, cart }: CartWaiter) {
   const [answer, setAnswer] = useState("");
   const [waiting, setWaiting] = useState(false);
   const [dishes, setDishes] = useState<string[]>([]);
+  const [typed, setTyped] = useState(false);
 
   async function submit() {
     if (waiting) return;
@@ -21,6 +23,7 @@ export function Waiter({ onAdd, cart }: CartWaiter) {
       setError("");
       setAnswer("");
       setDishes([]);
+      setTyped(false);
       const response = await fetch("/api/waiter", {
         method: "POST",
         headers: { "Content-type": "application/json" },
@@ -71,8 +74,20 @@ export function Waiter({ onAdd, cart }: CartWaiter) {
         </button>
 
         {error && <p className="waiter-error">{error}</p>}
-        {answer && <p className="waiter-answer">{answer}</p>}
-        {dishes.map((name) => (
+        {waiting && (
+          <p className="waiter-answer waiter-dots" aria-label="Thinking">
+            <span />
+            <span />
+            <span />
+          </p>
+        )}
+        {answer && (
+          <p className="waiter-answer">
+            <Typing text={answer} onDone={() => setTyped(true)} />
+          </p>
+        )}
+        {/* os pratos esperam o garçom terminar de falar */}
+        {typed && dishes.map((name) => (
           <button
             key={name}
             type="button"

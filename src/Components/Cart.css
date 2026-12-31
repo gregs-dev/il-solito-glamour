@@ -28,6 +28,20 @@ visibility: hidden;
   background: var(--red);
   color: var(--text);
   font-weight: 700;
+  animation: cart-bump 0.35s ease;
+}
+
+/* o número pula quando o carrinho muda */
+@keyframes cart-bump {
+  40% {
+    scale: 1.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-count {
+    animation: none;
+  }
 }
 
 .cart-total strong {

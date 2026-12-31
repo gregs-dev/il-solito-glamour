@@ -1,0 +1,30 @@
+/* quem usa precisa de position: relative e z-index: 0 (ou isolation) */
+.foods {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.food {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.food img {
+  position: relative;
+  width: 100%;
+}
+
+/* celular: menos comidas, e menores */
+@media (max-width: 640px) {
+  .food {
+    scale: 0.7;
+  }
+
+  .food:nth-child(3n) {
+    display: none;
+  }
+}

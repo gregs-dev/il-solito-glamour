@@ -1,6 +1,9 @@
 import logo from "../assets/Logo.png";
 import { type MenuItem } from "../menu";
 import { countOrders, findUsual } from "../usual";
+import { canMove, gsap, useGSAP } from "../motion";
+import { useVisible } from "../useVisible";
+import { Title } from "./Title";
 import "./Usual.css";
 import { Link } from "react-router";
 
@@ -21,15 +24,40 @@ export function Usual({
   user,
   menu,
 }: UsualProps) {
+  const { ref, visible } = useVisible<HTMLElement>();
+  // a comanda chega torta e se endireita com o scroll
+  useGSAP(
+    () => {
+      gsap.matchMedia(ref).add(canMove, () => {
+        gsap.from(".usual-shadow", {
+          y: 140,
+          rotation: 10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top bottom",
+            end: "top 20%",
+            scrub: 0.6,
+          },
+        });
+      });
+    },
+    { scope: ref },
+  );
+
   const usual = findUsual(pastOrder);
   const times = countOrders(pastOrder)[usual];
   const dish = menu.find((item) => item.name === usual);
 
   return (
-    <section id="theusual" className="usual">
+    <section
+      ref={ref}
+      id="theusual"
+      className={visible ? "usual visible" : "usual"}
+    >
       <div className="usual-text">
-        <h2>Next time, just ask for the usual</h2>
-        <p>
+        <Title text="Next time, just ask for the usual" />
+        <p className="reveal">
           We remember what you order most. You check it, confirm it, and the
           kitchen gets started.
         </p>

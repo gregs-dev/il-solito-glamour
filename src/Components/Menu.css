@@ -1,14 +1,14 @@
 .menu {
-  padding: 120px 64px 140px;
+  padding: var(--section) var(--side);
   background: var(--white);
 }
 
 .menu-top {
   display: flex;
-flex-direction: column;
+  flex-direction: column;
   align-items: center;
-  gap: 32px;
-  margin-bottom: 64px;
+  gap: var(--space);
+  margin-bottom: calc(var(--space) * 3);
 }
 
 .menu-top h2 {
@@ -31,6 +31,9 @@ flex-direction: column;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .menu-filters button[aria-pressed="true"] {
@@ -41,7 +44,7 @@ flex-direction: column;
 .menu-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px 96px;
+  gap: calc(var(--space) * 3) calc(var(--space) * 4);
 }
 
 .menu-groups h3 {
@@ -58,9 +61,9 @@ flex-direction: column;
 .menu-groups li {
   display: grid;
   grid-template-columns: 1fr auto auto;
-  gap: 20px;
+  gap: var(--space);
   align-items: center;
-  padding: 20px 0;
+  padding: var(--space) 0;
   border-bottom: 1px solid rgb(20 39 28 / 20%);
 }
 
@@ -84,7 +87,9 @@ flex-direction: column;
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition:
+    background 0.2s ease,
+    scale 0.2s ease;
 }
 
 .menu-add svg {
@@ -93,6 +98,11 @@ flex-direction: column;
   stroke: var(--green);
   stroke-width: 2;
   stroke-linecap: round;
+}
+
+/* afunda um pouco no clique ou no toque */
+.menu-add:active {
+  scale: 0.86;
 }
 
 .menu-add:hover {
@@ -112,23 +122,15 @@ flex-direction: column;
 
 /* tablet */
 @media (max-width: 960px) {
-  .menu {
-    padding: 96px 40px;
-  }
-
   .menu-groups {
-    gap: 56px 48px;
+    gap: calc(var(--space) * 2);
   }
 }
 
 /* celular: um grupo embaixo do outro */
 @media (max-width: 640px) {
-  .menu {
-    padding: 72px 20px 80px;
-  }
-
   .menu-top {
-    margin-bottom: 48px;
+    margin-bottom: calc(var(--space) * 2);
   }
 
   .menu-filters {
@@ -142,7 +144,6 @@ flex-direction: column;
 
   .menu-groups {
     grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
   }
 
   .menu-price {

@@ -1,6 +1,8 @@
 import { categories, type MenuItem } from "../menu";
 import "./Menu.css";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import { useVisible } from "../useVisible";
+import { Title } from "./Title";
 
 const filters = ["All", ...categories];
 type MenuProps = {
@@ -9,15 +11,20 @@ type MenuProps = {
 };
 
 export function Menu({ onAdd, menu }: MenuProps) {
+  const { ref, visible: onScreen } = useVisible<HTMLElement>();
   const [filter, setFilter] = useState("All");
   const visible = categories.filter(
     (category) => filter === "All" || filter === category,
   );
   return (
-    <section id="menu" className="menu">
+    <section
+      ref={ref}
+      id="menu"
+      className={onScreen ? "menu visible" : "menu"}
+    >
       <div className="menu-top">
-        <h2>Menu</h2>
-        <div className="menu-filters">
+        <Title text="Menu" />
+        <div className="menu-filters reveal">
           {filters.map((name) => (
             <button
               key={name}
@@ -32,8 +39,12 @@ export function Menu({ onAdd, menu }: MenuProps) {
       </div>
 
       <div className="menu-groups">
-        {visible.map((category) => (
-          <div key={category}>
+        {visible.map((category, index) => (
+          <div
+            key={category}
+            className="reveal"
+            style={{ "--i": index + 1 } as CSSProperties}
+          >
             <h3>{category}</h3>
             <ul>
               {menu

@@ -75,6 +75,57 @@
   overflow-wrap: anywhere;
 }
 
+/* três bolinhas pulando enquanto o garçom pensa */
+.waiter-dots {
+  display: flex;
+  gap: 6px;
+  justify-self: start;
+}
+
+.waiter-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: waiter-dot 1.2s ease-in-out infinite;
+}
+
+.waiter-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.waiter-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes waiter-dot {
+  30% {
+    translate: 0 -7px;
+  }
+  60% {
+    translate: 0 0;
+  }
+}
+
+.typing-rest {
+  visibility: hidden;
+}
+
+/* só para o leitor de tela */
+.typing-full {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiter-dots span {
+    animation: none;
+  }
+}
+
 /* prato sugerido: o clique põe no carrinho */
 .waiter-dish {
   padding: 12px 20px;
