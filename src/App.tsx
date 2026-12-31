@@ -25,12 +25,11 @@ function App() {
   const [cart, setCart] = useState<string[]>(() => load("cart", []));
   const [user, setUser] = useState("");
   const [menu, setMenu] = useState<MenuItem[]>([]);
+  const [menuFailed, setMenuFailed] = useState(false);
   const [pastOrder, setPastOrder] = useState<string[]>([]);
 
   useEffect(() => {
-    fetch("/api/menu")
-      .then((response) => response.json())
-      .then((data) => setMenu(data));
+    loadMenu();
   }, []);
 
   useEffect(() => {
@@ -66,6 +65,17 @@ function App() {
       refresh.kill();
     };
   }, []);
+
+  async function loadMenu() {
+    setMenuFailed(false);
+    try {
+      const response = await fetch("/api/menu");
+      if (!response.ok) throw new Error(`Menu answered ${response.status}`);
+      setMenu(await response.json());
+    } catch {
+      setMenuFailed(true);
+    }
+  }
 
   async function loadOrders() {
     const response = await fetch("/api/orders");
@@ -155,7 +165,12 @@ function App() {
                 user={user}
                 menu={menu}
               />
-              <Menu menu={menu} onAdd={addToCart} />
+              <Menu
+                menu={menu}
+                onAdd={addToCart}
+                failed={menuFailed}
+                onRetry={loadMenu}
+              />
               <Footer />
               <Cart
                 cart={cart}

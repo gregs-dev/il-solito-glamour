@@ -8,9 +8,11 @@ const filters = ["All", ...categories];
 type MenuProps = {
   onAdd: (name: string) => void;
   menu: MenuItem[];
+  failed: boolean;
+  onRetry: () => void;
 };
 
-export function Menu({ onAdd, menu }: MenuProps) {
+export function Menu({ onAdd, menu, failed, onRetry }: MenuProps) {
   const { ref, visible: onScreen } = useVisible<HTMLElement>();
   const [filter, setFilter] = useState("All");
   const visible = categories.filter(
@@ -38,7 +40,17 @@ export function Menu({ onAdd, menu }: MenuProps) {
         </div>
       </div>
 
-      <div className="menu-groups">
+      {failed && (
+        <div className="menu-failed" role="alert">
+          <p>We could not load the dishes. Please try again.</p>
+          <button type="button" onClick={onRetry}>
+            Try again
+          </button>
+        </div>
+      )}
+
+      {/* sem pratos, os títulos das categorias também não aparecem */}
+      <div className="menu-groups" hidden={menu.length === 0}>
         {visible.map((category, index) => (
           <div
             key={category}
