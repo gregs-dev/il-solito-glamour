@@ -13,6 +13,8 @@ export function startSession(response: Response, userId: number) {
   response.cookie("session", token, {
     httpOnly: true,
     sameSite: "lax",
+    // na internet, o cookie só viaja por https
+    secure: process.env.NODE_ENV === "production",
     maxAge: week,
   });
 }

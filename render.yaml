@@ -1,0 +1,16 @@
+# diz ao Render como ligar o servidor
+services:
+  - type: web
+    name: il-solito-glamour-api
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /menu
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false

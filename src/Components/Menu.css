@@ -41,6 +41,11 @@
   color: var(--white);
 }
 
+.menu-loading {
+  font-size: 20px;
+  text-align: center;
+}
+
 /* o cardápio não carregou */
 .menu-failed {
   display: grid;

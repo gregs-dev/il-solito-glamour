@@ -49,6 +49,12 @@ export function Menu({ onAdd, menu, failed, onRetry }: MenuProps) {
         </div>
       )}
 
+      {menu.length === 0 && !failed && (
+        <p className="menu-loading" role="status">
+          Waking up the kitchen. The first visit can take a minute.
+        </p>
+      )}
+
       {/* sem pratos, os títulos das categorias também não aparecem */}
       <div className="menu-groups" hidden={menu.length === 0}>
         {visible.map((category, index) => (
