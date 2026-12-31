@@ -101,6 +101,15 @@
   outline-offset: 2px;
 }
 
+/* caminho para o pedido, só com algo no carrinho */
+.waiter-order {
+  justify-self: center;
+  padding: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
 @media (max-width: 640px) {
   .waiter {
     min-height: calc(100svh - 104px);

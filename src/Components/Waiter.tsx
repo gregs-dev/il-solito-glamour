@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useState } from "react";
 import "./Waiter.css";
 
@@ -81,6 +82,12 @@ export function Waiter({ onAdd, cart }: CartWaiter) {
             {cart.includes(name) ? `${name} is in your cart` : `Add ${name}`}
           </button>
         ))}
+
+        {cart.length > 0 && (
+          <Link to="/order" className="waiter-order">
+            Review order
+          </Link>
+        )}
       </form>
     </main>
   );
